@@ -7,13 +7,13 @@
 
 # 🧠 NeuralForgeAI & WDarwin Ops - User & Production Deployment Guide
 
-![Version](https://img.shields.io/badge/version-2.2.10-blue.svg)
+![Version](https://img.shields.io/badge/version-2.2.11-blue.svg)
 ![Status](https://img.shields.io/badge/status-production-success.svg)
 ![Docker](https://img.shields.io/badge/docker-ready-2496ED.svg?logo=docker)
 
 | Metadata | Details |
 | :--- | :--- |
-| **Document Version** | `2.2.10` (Active Release) |
+| **Document Version** | `2.2.11` (Active Release) |
 | **Last Reviewed** | `2026-10-29` |
 | **Target Audience** | Machine Learning Engineers, MLOps Architects, DevOps Admins |
 | **Cluster Scope** | Distributed GPU Training, Genetic Sweeps & Optuna Orchestration |
@@ -725,6 +725,10 @@ wyoloservice2_production/
 │   ├── Makefile                 # K8s operational management commands
 │   ├── test_gpu_node.yaml       # GPU smoke test verification pod
 │   └── README.md                # Comprehensive K8s architecture guide
+├── 04 server k8s/               # Kubernetes Control Plane Stack (API, Manager, UI)
+│   ├── manifests/               # ConfigMap and Deployments for API, Manager, UI
+│   ├── deploy.sh                # 1-click Control Plane rollout script
+│   └── README.md                # Architecture and operations documentation
 └── docs/                        # Sphinx documentation builds
 ```
 
@@ -963,6 +967,7 @@ If you use this project in academic research, you are required to cite this repo
 
 
 ## Changelog
+- **v2.2.11 (2026-11-11)**: Introduced `04 server k8s/` orchestrating the full control plane inside Kubernetes (`neuralforge-api`, `neuralforge-manager`, and `neuralforge-ui` under namespace `train-service`). Decoupled frontend and management services from NAS storage, establishing universal reverse proxying via Vite and NodePort exposure on ports 32442 (API) and 32432 (UI).
 - **v2.2.10 (2026-10-29)**: Added `wyolo_gpu_queue` to the startup Celery command `-Q` argument in the GPU worker invoker DaemonSet (`03 workers k8s/manifests/04-invoker-daemonset.yaml`), enabling all cluster GPU nodes to consume and execute public workloads concurrently in parallel.
 - **v2.2.9 (2026-10-29)**: Added export of true physical RAM (`WORKER_PHYSICAL_RAM_TOTAL`) and SWAP (`WORKER_SWAP_TOTAL`) in the GPU worker invoker DaemonSet hardware detector initContainer, allowing precise node hardware capacity telemetry and unconstrained SHM allocation backed by swap.
 - **v2.2.8 (2026-10-28)**: Updated worker DaemonSet hardware detector to reserve developer desktop headroom and prevent thrashing.
