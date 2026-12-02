@@ -7,14 +7,14 @@
 
 # 🧠 NeuralForgeAI & WDarwin Ops - User & Production Deployment Guide
 
-![Version](https://img.shields.io/badge/version-2.2.11-blue.svg)
+![Version](https://img.shields.io/badge/version-2.2.12-blue.svg)
 ![Status](https://img.shields.io/badge/status-production-success.svg)
 ![Docker](https://img.shields.io/badge/docker-ready-2496ED.svg?logo=docker)
 
 | Metadata | Details |
 | :--- | :--- |
-| **Document Version** | `2.2.11` (Active Release) |
-| **Last Reviewed** | `2026-10-29` |
+| **Document Version** | `2.2.12` (Active Release) |
+| **Last Reviewed** | `2026-12-01` |
 | **Target Audience** | Machine Learning Engineers, MLOps Architects, DevOps Admins |
 | **Cluster Scope** | Distributed GPU Training, Genetic Sweeps & Optuna Orchestration |
 | **Primary Maintainer** | William Steve Rodriguez Villamizar (wisrovi) |
@@ -50,7 +50,7 @@ The core objective of this system is to decouple the user interface layer from t
 
 ---
 
-## 🛠️ Tech Stack
+## 🛠️ Tech Stack (Key Technologies and Libraries)
 
 The project is built upon a robust, high-performance infrastructure:
 
@@ -69,7 +69,7 @@ The project is built upon a robust, high-performance infrastructure:
 ### Infrastructure & Data
 *   **Message Broker / State:** Redis
 *   **Relational Database:** PostgreSQL (to house Optuna studies on port `23436`)
-*   **Artifacts Storage:** MinIO (S3-Compatible on port `23448`)
+*   **Artifacts Storage:** MinIO (S3-Compatible API on port `23439`, Console on `23440`, Filebrowser on `23448`)
 *   **Experiment Tracking:** MLflow (port `23435`)
 *   **Deployment & Resilience:** Docker Compose, Systemd (Watchdog services), Watchtower (auto-updates)
 *   **Kubernetes Orchestration:** Kubernetes DaemonSets (Invoker & Dozzle), Downward API dynamic node IP injection, Ephemeral GPU Jobs/Pods, and Dozzle real-time log streaming UI.
@@ -934,6 +934,16 @@ def my_custom_agent_tool(arg1: str) -> dict:
     return {"status": "success", "data": arg1}
 ```
 
+### 4. Running Unit Tests & Coverage (Docker)
+All Kubernetes manifest and production configuration unit tests run inside an isolated Docker container using `pytest`:
+```bash
+# Run unit tests inside Docker
+bash run_tests.sh
+
+# Calculate code coverage inside Docker
+bash coverage.sh
+```
+
 ---
 
 ## 👨‍💻 Author & Open Source Creator
@@ -967,6 +977,7 @@ If you use this project in academic research, you are required to cite this repo
 
 
 ## Changelog
+- **v2.2.12 (2026-12-01)**: Aligned Kubernetes ConfigMaps (`02-configmap.yaml` and `01-configmap.yaml`) with live cluster MinIO S3 (`23439`), MLflow (`23435`), and Samba CIFS (`23449` / `//192.168.10.252/datasets`) endpoints. Hardened `wyolo-invoker` DaemonSet `hardware-detector` initContainer by replacing `nvidia.com/gpu: 1` lock with `NVIDIA_VISIBLE_DEVICES: "all"` and adding `/proc/net/route` fallback when `iproute2` is unavailable.
 - **v2.2.11 (2026-11-11)**: Introduced `04 server k8s/` orchestrating the full control plane inside Kubernetes (`neuralforge-api`, `neuralforge-manager`, and `neuralforge-ui` under namespace `train-service`). Decoupled frontend and management services from NAS storage, establishing universal reverse proxying via Vite and NodePort exposure on ports 32442 (API) and 32432 (UI).
 - **v2.2.10 (2026-10-29)**: Added `wyolo_gpu_queue` to the startup Celery command `-Q` argument in the GPU worker invoker DaemonSet (`03 workers k8s/manifests/04-invoker-daemonset.yaml`), enabling all cluster GPU nodes to consume and execute public workloads concurrently in parallel.
 - **v2.2.9 (2026-10-29)**: Added export of true physical RAM (`WORKER_PHYSICAL_RAM_TOTAL`) and SWAP (`WORKER_SWAP_TOTAL`) in the GPU worker invoker DaemonSet hardware detector initContainer, allowing precise node hardware capacity telemetry and unconstrained SHM allocation backed by swap.
@@ -976,12 +987,12 @@ If you use this project in academic research, you are required to cite this repo
 
 ---
 
-## 👤 Autor & Afiliación Oficial
+## 👤 Author & Official Affiliation
 
 * **William Steve Rodriguez Villamizar (Wisrovi)**
-* **Cargo:** Principal AI Engineer & Applied AI Solutions Architect | Scientific Researcher
+* **Role:** Principal AI Engineer & Applied AI Solutions Architect | Scientific Researcher
 * 📧 **Email:** [wisrovi.rodriguez@gmail.com](mailto:wisrovi.rodriguez@gmail.com)
-* 🌐 **Portal Oficial:** [wisrovi.dev](https://wisrovi.dev)
+* 🌐 **Official Portal:** [wisrovi.dev](https://wisrovi.dev)
 * 💼 **LinkedIn:** [wisrovi-rodriguez](https://www.linkedin.com/in/wisrovi-rodriguez/)
 * 🆔 **ORCID:** [0009-0005-0710-1861](https://orcid.org/0009-0005-0710-1861)
 * 📦 **PyPI:** [pypi.org/user/wisrovi/](https://pypi.org/user/wisrovi/)
