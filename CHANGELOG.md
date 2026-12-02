@@ -1,5 +1,15 @@
 # Changelog - WDarwin Ops Production
 
+## [2.2.12] - 2026-12-01
+### Fixed
+- **Kubernetes ConfigMap Port & CIFS Share Alignment (`03 workers k8s/manifests/02-configmap.yaml`, `04 server k8s/manifests/01-configmap.yaml`):**
+  - Updated `MINIO_PORT` to `23439` (was `9000`) and `MINIO_URL` to `http://192.168.10.252:23439` (was `23438`, Redis Commander UI).
+  - Updated `MLFLOW_PORT` to `23435` and `MLFLOW_TRACKING_URI` to `http://192.168.10.252:23435` (was `5000`, Synology DSM).
+  - Aligned `CIFS_PORT: "23449"`, `CIFS_SHARE_NAME: "datasets"`, and `CIFS_SHARE_PATH: "//192.168.10.252/datasets"`.
+- **Invoker DaemonSet `hardware-detector` InitContainer Hardening (`03 workers k8s/manifests/04-invoker-daemonset.yaml`):**
+  - Removed `resources.limits.nvidia.com/gpu: 1` from `hardware-detector` while setting `NVIDIA_VISIBLE_DEVICES: "all"` under `privileged: true`, preventing GPU device quota contention during pod startup while keeping `nvidia-smi` detection active.
+  - Added `/proc/net/route` fallback when `iproute2` (`ip`) is absent in minimal CUDA base images, eliminating `ip: command not found` errors and accurately populating `WORKER_GATEWAY` and `WORKER_NETWORK_INTERFACE`.
+
 ## [2.2.10] - 2026-10-29
 ### Fixed
 - **Global Cluster Celery Queue (`wyolo_gpu_queue`) Consumer in Invoker DaemonSet:**
