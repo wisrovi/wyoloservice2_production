@@ -18,18 +18,19 @@ data:
   
   # MinIO / S3 Object Storage Configuration
   MINIO_HOST: "192.168.10.252"
-  MINIO_PORT: "9000"
+  MINIO_PORT: "23439"
   MINIO_SECURE: "false"
   MINIO_BUCKET_NAME: "train-service"
   
   # MLflow Tracking Server Configuration
-  MLFLOW_PORT: "5000"
-  MLFLOW_TRACKING_URI: "http://192.168.10.252:5000"
+  MLFLOW_PORT: "23435"
+  MLFLOW_TRACKING_URI: "http://192.168.10.252:23435"
   
   # CIFS / Samba Shared Storage Mount
   CIFS_SERVER: "192.168.10.252"
-  CIFS_SHARE_NAME: "wyolo"
-  CIFS_SHARE_PATH: "//192.168.10.252/wyolo"
+  CIFS_PORT: "23449"
+  CIFS_SHARE_NAME: "datasets"
+  CIFS_SHARE_PATH: "//192.168.10.252/datasets"
   
   # Worker Configuration & Limits
   NUM_CURRENT_TRAIN: "1"
