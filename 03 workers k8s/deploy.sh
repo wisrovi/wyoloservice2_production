@@ -34,14 +34,17 @@ else
     echo "[WARNING] ${ENV_FILE} not found! Using default configuration values."
     CONTROL_HOST="192.168.10.252"
     REDIS_PORT="23437"
-    MINIO_PORT="9000"
-    MLFLOW_PORT="5000"
+    MINIO_PORT="23439"
+    MLFLOW_PORT="23435"
+    MLFLOW_TRACKING_URI="http://192.168.10.252:23435"
     DOZZLE_HOST_PORT="8888"
-    CIFS_SHARE_NAME="wyolo"
-    CIFS_USER="wyolo"
-    CIFS_PASS="wyolo"
-    MINIO_ROOT_USER="wyolo"
-    MINIO_ROOT_PASSWORD="wyolopassword"
+    CIFS_PORT="23449"
+    CIFS_SHARE_NAME="datasets"
+    CIFS_SHARE_PATH="//192.168.10.252/datasets"
+    CIFS_USER="<your_username>"
+    CIFS_PASS="<your_password>"
+    MINIO_ROOT_USER="<your_username>"
+    MINIO_ROOT_PASSWORD="<your_password>"
 fi
 
 # 3. Apply Namespace
@@ -62,14 +65,15 @@ kubectl create configmap train-service-global-config \
     --from-literal=REDIS_DB="${REDIS_DB:-0}" \
     --from-literal=REDIS_URL="redis://${CONTROL_HOST}:${REDIS_PORT:-23437}/${REDIS_DB:-0}" \
     --from-literal=MINIO_HOST="${CONTROL_HOST}" \
-    --from-literal=MINIO_PORT="${MINIO_PORT:-9000}" \
+    --from-literal=MINIO_PORT="${MINIO_PORT:-23439}" \
     --from-literal=MINIO_SECURE="false" \
     --from-literal=MINIO_BUCKET_NAME="train-service" \
-    --from-literal=MLFLOW_PORT="${MLFLOW_PORT:-5000}" \
-    --from-literal=MLFLOW_TRACKING_URI="http://${CONTROL_HOST}:${MLFLOW_PORT:-5000}" \
+    --from-literal=MLFLOW_PORT="${MLFLOW_PORT:-23435}" \
+    --from-literal=MLFLOW_TRACKING_URI="${MLFLOW_TRACKING_URI:-http://${CONTROL_HOST}:${MLFLOW_PORT:-23435}}" \
     --from-literal=CIFS_SERVER="${CONTROL_HOST}" \
-    --from-literal=CIFS_SHARE_NAME="${CIFS_SHARE_NAME:-wyolo}" \
-    --from-literal=CIFS_SHARE_PATH="//${CONTROL_HOST}/${CIFS_SHARE_NAME:-wyolo}" \
+    --from-literal=CIFS_PORT="${CIFS_PORT:-23449}" \
+    --from-literal=CIFS_SHARE_NAME="${CIFS_SHARE_NAME:-datasets}" \
+    --from-literal=CIFS_SHARE_PATH="${CIFS_SHARE_PATH:-//${CONTROL_HOST}/${CIFS_SHARE_NAME:-datasets}}" \
     --from-literal=NUM_CURRENT_TRAIN="${NUM_CURRENT_TRAIN:-1}" \
     --from-literal=MAX_GPU="${MAX_GPU:-30}" \
     --from-literal=WORKER_NAME="${WORKER_NAME:-worker_wisrovi}" \
@@ -82,12 +86,12 @@ kubectl create configmap train-service-global-config \
 echo "[4/6] Applying Secrets (train-service-secrets)..."
 kubectl create secret generic train-service-secrets \
     --namespace train-service \
-    --from-literal=CIFS_USER="${CIFS_USER:-wyolo}" \
-    --from-literal=CIFS_PASS="${CIFS_PASS:-wyolo}" \
-    --from-literal=MINIO_ROOT_USER="${MINIO_ROOT_USER:-wyolo}" \
-    --from-literal=MINIO_ROOT_PASSWORD="${MINIO_ROOT_PASSWORD:-wyolopassword}" \
-    --from-literal=AWS_ACCESS_KEY_ID="${MINIO_ROOT_USER:-wyolo}" \
-    --from-literal=AWS_SECRET_ACCESS_KEY="${MINIO_ROOT_PASSWORD:-wyolopassword}" \
+    --from-literal=CIFS_USER="${CIFS_USER:-<your_username>}" \
+    --from-literal=CIFS_PASS="${CIFS_PASS:-<your_password>}" \
+    --from-literal=MINIO_ROOT_USER="${MINIO_ROOT_USER:-<your_username>}" \
+    --from-literal=MINIO_ROOT_PASSWORD="${MINIO_ROOT_PASSWORD:-<your_password>}" \
+    --from-literal=AWS_ACCESS_KEY_ID="${MINIO_ROOT_USER:-<your_username>}" \
+    --from-literal=AWS_SECRET_ACCESS_KEY="${MINIO_ROOT_PASSWORD:-<your_password>}" \
     --dry-run=client -o yaml | kubectl apply -f -
 
 # 7. Apply Invoker DaemonSet
