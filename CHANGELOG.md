@@ -1,5 +1,19 @@
 # Changelog - WDarwin Ops Production
 
+## [2.2.13] - 2026-12-02
+### Security & Fixed
+- **Control Server & Environment Docker Compose Hardening (`01 control_server/api/docker-compose.yaml`, `01 control_server/environment/docker-compose.env.yml`):**
+  - Replaced hardcoded `GEMINI_API_KEY`, Samba admin credentials, and datastore passwords with `${VAR:-<your_password>}` / `${VAR:-<your_username>}` placeholders.
+  - Updated stale `192.168.1.137` references to `${CONTROL_HOST:-192.168.10.252}`, fixed malformed `VITE_FILEBROWSER_URL`, and added Watchtower auto-update labels (`com.centurylinklabs.watchtower.enable=true`) to both `ui` and `api`.
+- **Docker Worker Queue & Event Volume Alignment (`02 workers/docker/docker-compose.yaml`):**
+  - Updated Celery consumer queues to `-Q ${WORKER_HOST:-default},gpus_high,gpus_medium,gpus_low,wyolo_gpu_queue`, removed `--without-heartbeat`, and mounted `/home/wyolo/events:/wyolo/worker/events`.
+- **Kubernetes Worker & Control Stack Alignment (`03 workers k8s/*`, `04 server k8s/*`):**
+  - Aligned `MINIO_PORT=23439`, `MLFLOW_PORT=23435`, `MLFLOW_TRACKING_URI=http://192.168.10.252:23435`, `CIFS_PORT=23449`, `CIFS_SHARE_NAME=datasets`, and `CIFS_SHARE_PATH=//192.168.10.252/datasets` in `deploy.sh` and `control_host.env`, using safe credential placeholders in `control_host.env`, `03-secrets.template.yaml`, and `01-configmap.yaml`.
+  - Removed strict `type: Socket` from `docker-socket` `hostPath` in `04-invoker-daemonset.yaml` to prevent kubelet volume mount failures on K3s/RKE2 containerd-only GPU nodes.
+  - Updated `04 server k8s/deploy.sh` to create `namespace/train-service` idempotently and verify `secret/train-service-secrets` before applying deployments.
+- **Smoke Test Cancellation Handling (`smoke_test.py`, `test/smoke_test.py`):**
+  - Treated `REVOKED` and `CANCELLED` states as successful completion once graceful cancellation has been requested.
+
 ## [2.2.12] - 2026-12-01
 ### Fixed
 - **Kubernetes ConfigMap Port & CIFS Share Alignment (`03 workers k8s/manifests/02-configmap.yaml`, `04 server k8s/manifests/01-configmap.yaml`):**
