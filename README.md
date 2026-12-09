@@ -7,14 +7,14 @@
 
 # 🧠 NeuralForgeAI & WDarwin Ops - User & Production Deployment Guide
 
-![Version](https://img.shields.io/badge/version-2.2.12-blue.svg)
+![Version](https://img.shields.io/badge/version-2.2.13-blue.svg)
 ![Status](https://img.shields.io/badge/status-production-success.svg)
 ![Docker](https://img.shields.io/badge/docker-ready-2496ED.svg?logo=docker)
 
 | Metadata | Details |
 | :--- | :--- |
-| **Document Version** | `2.2.12` (Active Release) |
-| **Last Reviewed** | `2026-12-01` |
+| **Document Version** | `2.2.13` (Active Release) |
+| **Last Reviewed** | `2026-12-02` |
 | **Target Audience** | Machine Learning Engineers, MLOps Architects, DevOps Admins |
 | **Cluster Scope** | Distributed GPU Training, Genetic Sweeps & Optuna Orchestration |
 | **Primary Maintainer** | William Steve Rodriguez Villamizar (wisrovi) |
@@ -894,7 +894,7 @@ To assist researchers in resource planning, below is a performance baseline refe
 
 ## 👥 Developer & Contribution Guidelines
 
-We welcome contributions to extend the NeuralForgeAI clúster capabilities. To contribute new features, follow this workflow:
+We welcome contributions to extend the NeuralForgeAI cluster capabilities. To contribute new features, follow this workflow:
 
 ### 1. Development Commit Rules
 To maintain clean and granular pull requests, all repository changes must follow the **Single-File Commit Rule**:
@@ -977,6 +977,7 @@ If you use this project in academic research, you are required to cite this repo
 
 
 ## Changelog
+- **v2.2.13 (2026-12-02)**: Hardened Docker Compose and Kubernetes deployment stacks by replacing hardcoded credentials and API keys with safe `<your_username>` / `<your_password>` / `<your_gemini_api_key>` environment interpolations, aligning `CONTROL_HOST` (`192.168.10.252`), MinIO (`23439`), MLflow (`23435`), Filebrowser (`23448`), and CIFS (`23449` / `datasets`) endpoints across `deploy.sh` and `control_host.env`, adding Watchtower labels to `ui` and `api`, fixing Docker worker Celery queues (`wyolo_gpu_queue`, heartbeats enabled, `/home/wyolo/events` mount), removing `type: Socket` on `docker-socket` for containerd-only K8s nodes, adding namespace/secret preflight checks in `04 server k8s/deploy.sh`, and recognizing `REVOKED` / `CANCELLED` terminal states in `smoke_test.py`.
 - **v2.2.12 (2026-12-01)**: Aligned Kubernetes ConfigMaps (`02-configmap.yaml` and `01-configmap.yaml`) with live cluster MinIO S3 (`23439`), MLflow (`23435`), and Samba CIFS (`23449` / `//192.168.10.252/datasets`) endpoints. Hardened `wyolo-invoker` DaemonSet `hardware-detector` initContainer by replacing `nvidia.com/gpu: 1` lock with `NVIDIA_VISIBLE_DEVICES: "all"` and adding `/proc/net/route` fallback when `iproute2` is unavailable.
 - **v2.2.11 (2026-11-11)**: Introduced `04 server k8s/` orchestrating the full control plane inside Kubernetes (`neuralforge-api`, `neuralforge-manager`, and `neuralforge-ui` under namespace `train-service`). Decoupled frontend and management services from NAS storage, establishing universal reverse proxying via Vite and NodePort exposure on ports 32442 (API) and 32432 (UI).
 - **v2.2.10 (2026-10-29)**: Added `wyolo_gpu_queue` to the startup Celery command `-Q` argument in the GPU worker invoker DaemonSet (`03 workers k8s/manifests/04-invoker-daemonset.yaml`), enabling all cluster GPU nodes to consume and execute public workloads concurrently in parallel.
