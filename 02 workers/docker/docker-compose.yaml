@@ -21,6 +21,7 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - /home/wyolo/request:/wyolo/worker/request
+      - /home/wyolo/events:/wyolo/worker/events
       - /home/wyolo/train_service_results:/home/wyolo/train_service_results
     labels:
       - "autoheal=true"
@@ -31,7 +32,7 @@ services:
       timeout: 10s
       retries: 3
     command: >
-      celery -A worker_gpu worker -Q ${WORKER_NAME},gpus_high,gpus_medium,gpus_low --loglevel=info --concurrency=1 --prefetch-multiplier=1 -Ofair --max-tasks-per-child=1 --without-gossip --without-mingle --without-heartbeat
+      celery -A worker_gpu worker -E -Q ${WORKER_HOST:-default},gpus_high,gpus_medium,gpus_low,wyolo_gpu_queue --loglevel=info --concurrency=1 --prefetch-multiplier=1 -Ofair --max-tasks-per-child=1 --without-gossip --without-mingle
 
   gradio_invoker:
     image: wisrovi/train_service:worker_invoker_gradio_v1.0.0
