@@ -127,9 +127,9 @@ while time.time() - start_time < timeout:
             if completed is not None:
                 print(f"      Progress: {completed}/{total} completed trials. ETA: {eta}s")
                 
-            if state in ["SUCCESS", "COMPLETED"]:
+            if state in ["SUCCESS", "COMPLETED"] or (cancelled and state in ["REVOKED", "CANCELLED"]):
                 print("\n" + "=" * 60)
-                print("🎉 E2E SMOKE TEST COMPLETED SUCCESSFULLY! 🎉")
+                print("E2E SMOKE TEST COMPLETED SUCCESSFULLY!")
                 print("=" * 60)
                 print(f"Final Study Details: {json.dumps(details, indent=2)}")
                 print(f"Total Duration: {time.time() - start_time:.2f} seconds")
