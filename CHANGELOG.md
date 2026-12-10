@@ -1,5 +1,13 @@
 # Changelog - WDarwin Ops Production
 
+## [2.2.14] - 2026-12-10
+### Added & Fixed
+- **Executor Prepull DaemonSet Manifest (`03 workers k8s/manifests/07-executor-prepull-daemonset.yaml`):**
+  - Added the declarative `wyolo-executor-prepull` DaemonSet manifest matching the live `train-service` cluster, including `NVIDIA_VISIBLE_DEVICES: "void"` to prevent containerd CDI NVML driver/library mismatch crashes on idle GPU image-cache pods.
+  - Updated `03 workers k8s/deploy.sh` (`[7/7]`) to apply `07-executor-prepull-daemonset.yaml` automatically during cluster worker deployments.
+- **Secrets Template Alignment (`03 workers k8s/manifests/03-secrets.template.yaml`):**
+  - Clarified that `MINIO_ROOT_USER` / `AWS_ACCESS_KEY_ID` and `MINIO_ROOT_PASSWORD` / `AWS_SECRET_ACCESS_KEY` must match active MinIO S3 / CIFS credentials on the control host (using safe `<your_username>` / `<your_password>` placeholders).
+
 ## [2.2.13] - 2026-12-02
 ### Security & Fixed
 - **Control Server & Environment Docker Compose Hardening (`01 control_server/api/docker-compose.yaml`, `01 control_server/environment/docker-compose.env.yml`):**
