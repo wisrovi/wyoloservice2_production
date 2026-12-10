@@ -99,8 +99,12 @@ echo "[5/6] Applying Invoker DaemonSet..."
 kubectl apply -f "${MANIFESTS_DIR}/04-invoker-daemonset.yaml"
 
 # 8. Apply Dozzle DaemonSet
-echo "[6/6] Applying Dozzle Log Viewer DaemonSet..."
+echo "[6/7] Applying Dozzle Log Viewer DaemonSet..."
 kubectl apply -f "${MANIFESTS_DIR}/05-dozzle-daemonset.yaml"
+
+# 9. Apply Executor Prepull DaemonSet
+echo "[7/7] Applying Executor Prepull DaemonSet..."
+kubectl apply -f "${MANIFESTS_DIR}/07-executor-prepull-daemonset.yaml"
 
 echo ""
 echo "=================================================================="
