@@ -1,0 +1,24 @@
+flowchart TB
+    subgraph Prep ["1. Preparación y Validación (Cliente + CIFS)"]
+        direction LR
+        A["Idle: Formulario"] --> B["Validating: YAML + Preflight CIFS"] --> C["Ready: POST /train"]
+    end
+
+    subgraph Poll ["2. Polling study_id cada 3000ms (Celery / Redis)"]
+        direction LR
+        P1["PENDING (Stage 1)"] -->|"start_at futuro"| P2["SCHEDULED (ETA)"]
+        P1 -->|"Worker GPU libre"| P3["STARTED (Épocas + MLflow)"]
+        P2 -->|"ETA alcanzado"| P3
+    end
+
+    subgraph End ["3. Resolución del Estudio"]
+        direction LR
+        E["COMPLETED (Stage 5)\nStudyResultsViewer (4 tabs)"]
+        F["FAILURE\nTraza + Traceback"]
+        G["REVOKED\nCancel Study"]
+    end
+
+    Prep --> Poll
+    Poll -->|"SUCCESS"| E
+    Poll -->|"Error Stage 1-4"| F
+    Poll -->|"Cancelación"| G
