@@ -1,0 +1,14 @@
+flowchart TD
+    Browser["Navegador Web (Usuario)"] -->|"HTTP :32432 / :4173"| Vite["Vite Preview Server\n(NeuralForgeAI/UI)"]
+    Patch["patch.cjs\n(Inyección runtime import.meta.env)"] -.->|"Parchea dist/assets/index-*.js"| Vite
+
+    Vite -->|"/control-proxy/*"| API["NeuralForgeAI API Gateway\nFastAPI (:23442 / :8000)"]
+    Vite -->|"/mlflow-proxy/*"| MLflow["MLflow Tracking Server\n(:23435)"]
+    Browser -.->|"iframe ServiceViewer"| Optuna["Optuna Dashboard (:23443)"]
+    Browser -.->|"iframe ServiceViewer"| RedisUI["Redis Commander (:23438)"]
+    Browser -.->|"iframe ServiceViewer (admin)"| Flower["Flower Celery Monitor (:23441)"]
+
+    API -->|"Persistencia & Estado"| Redis[("Redis Broker/DB\n(:23437)")]
+    API -->|"Despacho Celery"| Manager["wyoloservice2_manager\n& GPU Invokers"]
+    API -->|"Validación CIFS"| CIFS[("Samba /datasets\n(:23449)")]
+    MLflow -->|"Artefactos & Pesos .pt/.onnx"| MinIO[("MinIO S3\n(:23439)")]
