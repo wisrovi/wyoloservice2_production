@@ -1,0 +1,35 @@
+flowchart TB
+    Entry["index.tsx (createRoot)"] --> App["App.tsx — Orquestador Global & Sincronización Redis"]
+
+    App --> ShellGroup
+    App --> ViewsGroup
+    App --> LaunchGroup
+
+    subgraph ShellGroup ["Shell & Utilidades Globales"]
+        direction TB
+        Sidebar["Sidebar.tsx (Menú, Favoritos, Rol)"]
+        Header["Header.tsx (Título, Dark/Light)"]
+        Splash["SplashScreen.tsx (2.8s)"]
+        Cmd["CommandPalette.tsx (Ctrl/Cmd+K)"]
+        Pres["PresentationMode.tsx (10 slides)"]
+        Term["TerminalWidget.tsx (MOCK_LOGS)"]
+    end
+
+    subgraph ViewsGroup ["Vistas Principales (activeServiceId)"]
+        direction TB
+        Dash["DashboardHome.tsx (Polling 30s)"]
+        Launch["LaunchTrainingView.tsx (Polling 3s)"]
+        Settings["SettingsView.tsx (Guest / Admin)"]
+        About["AboutView.tsx"]
+        SvcView["ServiceViewer.tsx (MLflow, Redis, Optuna, Flower)"]
+        AdminViews["Admin: ProjectManagementView · UserManagementView · ApiDocsView"]
+    end
+
+    subgraph LaunchGroup ["Subcomponentes de Launch & Study"]
+        direction TB
+        FormSub["SearchableSelect · WorkerFleetSelector · SmartConfigBuilder"]
+        PreSub["YamlFileInspector · DatasetPreflightHealth (CIFS)"]
+        RunSub["PipelineProgressViewer (5 etapas) · LiveTrainingTelemetry"]
+        ResSub["StudyResultsViewer -> VisualXaiStudio & ModelExportDeploymentStudio"]
+        FormSub --> PreSub --> RunSub --> ResSub
+    end
