@@ -1,0 +1,17 @@
+flowchart TB
+    subgraph Lookup ["1. Descubrimiento de Experimento y Run en MLflow"]
+        direction LR
+        Start["VisualXaiStudio\n(studyId, studyName)"] -->|"Sin run_id"| Fallback["Fallback:\nREAL_DATASET_SAMPLES"]
+        Start -->|"Con studyName"| ExpLookup["GET /experiments/get-by-name\n(o /experiments/search)"]
+        ExpLookup --> RunsSearch["POST /runs/search\n(max_results: 10)"]
+    end
+
+    subgraph Render ["2. Carga de Artefactos y Renderizado Interactivo"]
+        direction LR
+        Manifest["GET xai_manifest.json"] -->|"200 OK"| RenderLive["10 Muestras Eigen-CAM + Batch Grid\n(Split 0-100%, Calor 50/85/100%, BBox YOLO)"]
+        Manifest -->|"Ausente"| ListArt["Fallback: GET /artifacts/list\n(extras/model_focus)"]
+        ListArt --> RenderLive
+        Local["Upload Foto Local"] --> LocalOverlay["URL.createObjectURL\n+ Hotspot SVG sintético"]
+    end
+
+    RunsSearch --> Manifest
