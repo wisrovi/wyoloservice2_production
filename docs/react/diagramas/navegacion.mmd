@@ -1,0 +1,25 @@
+flowchart LR
+    Boot["SplashScreen (2.8s)"] --> Dash["DashboardHome\n(internal:dashboard)"]
+
+    subgraph Publicas ["Modo Normal (guest y admin)"]
+        direction TB
+        Dash
+        Launch["LaunchTrainingView\n(internal:launch)"]
+        MLflow["ServiceViewer -> MLflow (:23435)"]
+        Redis["ServiceViewer -> Redis (:23438)"]
+        Optuna["ServiceViewer -> Optuna (:23443)"]
+        About["AboutView (internal:about)"]
+        Settings["SettingsView (internal:settings)"]
+    end
+
+    subgraph Admin ["Modo Administrador (minRole: 'admin')"]
+        direction TB
+        Projects["ProjectManagementView (internal:projects)"]
+        ApiDocs["ApiDocsView (internal:docs)"]
+        Flower["ServiceViewer -> Flower (:23441)"]
+        Users["UserManagementView (internal:users)"]
+    end
+
+    Settings -->|"userRole = 'admin'"| Admin
+    Admin -->|"userRole = 'guest'\n(Guard en App.tsx)"| Dash
+    Dash <-->|"Sidebar / Ctrl+K"| Launch
