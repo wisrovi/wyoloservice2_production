@@ -1,0 +1,23 @@
+flowchart LR
+    subgraph AppState["Estado Global en App.tsx"]
+        U["users: UserProfile[]"]
+        P["projects: ProjectDefinition[]"]
+        S["services: Microservice[]"]
+        C["appConfig: theme, favorites, userRole, geminiEnabled"]
+    end
+
+    subgraph RedisAPI["Persistencia vía /control-proxy"]
+        G["GET /users, /projects, /services, /config\n(Promise.all al montar)"]
+        PS["POST /users, /projects, /services, /config\n(Actualización optimista)"]
+    end
+
+    subgraph RoleGuard["Control de Visibilidad"]
+        Vis["visibleServices = filter(minRole !== 'admin')"]
+        Guard["Guard useEffect:\nSi role != 'admin' -> activeServiceId = 'dashboard'"]
+    end
+
+    G -->|"Hidrata o mantiene DEFAULT_*"| AppState
+    AppState -->|"Mutación inmediata + POST asíncrono"| PS
+    S --> Vis
+    C --> Vis
+    Vis --> Guard
