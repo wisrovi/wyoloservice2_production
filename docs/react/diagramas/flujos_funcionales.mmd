@@ -1,0 +1,24 @@
+sequenceDiagram
+    actor U as Usuario
+    participant L as LaunchTrainingView
+    participant P as DatasetPreflightHealth
+    participant API as /control-proxy (FastAPI)
+    participant MLF as /mlflow-proxy (MLflow)
+    participant XAI as VisualXaiStudio
+
+    U->>L: Sube YAML o usa SmartConfigBuilder
+    L->>P: Pasa dataPath (debounce 250ms)
+    P->>API: GET /api/v1/datasets/validate?path=...
+    API-->>P: { valid, file_size_bytes, suggestions }
+    U->>L: Clic en "Launch Training Job"
+    L->>API: POST /train (FormData: config_file, mode, priority...)
+    API-->>L: { study_id, status }
+    loop Cada 3000ms hasta estado terminal
+        L->>API: GET /study/{study_id}
+        API-->>L: { state, active_trial, real_metrics, mlflow_run_id }
+    end
+    L->>XAI: Renderiza resultados al completar (COMPLETED/SUCCESS)
+    XAI->>MLF: GET /api/2.0/mlflow/experiments/get-by-name & runs/search
+    XAI->>MLF: GET /get-artifact?path=extras/model_focus/xai_manifest.json
+    MLF-->>XAI: Muestras Eigen-CAM + métricas XAI
+    XAI->>MLF: GET /get-artifact?path=extras/model_focus/*.jpg
