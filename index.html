@@ -276,8 +276,8 @@
             <strong>NeuralForge AI</strong> turns raw image folders into distributed Multi-GPU models tuned by Optuna, audited across 14 forensic XAI/robustness checks, and delivered with an <strong>executive Word &amp; PDF engineering report</strong> + next-run <code>config_train.yaml</code> — with 0% cloud dependency.
           </p>
           <div class="cta-row">
-            <button class="btn-primary" onclick="switchTab('instalar')" data-i18n="cta_install">Deploy Free in 2 Min</button>
-            <button class="btn-ghost" onclick="switchTab('comparativa')" data-i18n="cta_vs">Why NeuralForge vs Plain YOLO →</button>
+            <button class="btn-primary" onclick="switchTab('instalar')" data-i18n="cta_install">Install Free (Personal Use)</button>
+            <button class="btn-ghost" onclick="switchTab('enterprise')" data-i18n="cta_vs">Commercial License &amp; Pricing →</button>
           </div>
           <div class="hero-proof">
             <span><strong>1 file</strong> → <span data-i18n="proof_yolo">Plain YOLO gives weights</span></span>
@@ -289,14 +289,38 @@
         <div class="stage-card">
           <div class="stage-tabs">
             <button class="stage-tab active" onclick="switchStage('report', this)" data-i18n="st_report">Auto Word / PDF</button>
+            <button class="stage-tab" onclick="switchStage('xai', this)" data-i18n="st_xai">Explainable AI (XAI)</button>
             <button class="stage-tab" onclick="switchStage('arch', this)" data-i18n="st_arch">Cluster Architecture</button>
-            <button class="stage-tab" onclick="switchStage('live', this)" data-i18n="st_live">Live Metrics &amp; XAI</button>
+            <button class="stage-tab" onclick="switchStage('live', this)" data-i18n="st_live">Live Metrics</button>
           </div>
           <div id="stage-report" class="stage-pane active">
             <img class="stage-img" src="./docs/media/report-cover.jpeg" alt="NeuralForge AI Official Report" />
             <p style="font-size:0.78rem; color:var(--muted); margin-top:0.6rem; text-align:center;" data-i18n="st_report_cap">
               Every run auto-generates a branded <strong>.docx / .pdf</strong> report with offline VLM chart explanations.
             </p>
+          </div>
+          <div id="stage-xai" class="stage-pane">
+            <div class="telemetry-sim" style="padding:1.1rem;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.7rem;">
+                <span style="color:#38BDF8; font-weight:700;" data-i18n="xai_demo_title">Eigen-CAM Attention Focus (Interactive)</span>
+                <span style="font-size:0.72rem; color:#34D399; font-family:'JetBrains Mono',monospace;">Del. AUC: 0.162</span>
+              </div>
+              <div style="position:relative; height:170px; border-radius:0.6rem; background:linear-gradient(135deg,#0F172A,#1E293B); border:1px solid #334155; overflow:hidden; display:flex; align-items:center; justify-content:center;">
+                <div style="width:92px; height:92px; border:2px dashed #38BDF8; border-radius:0.5rem; display:flex; align-items:center; justify-content:center; color:#CBD5E1; font-size:0.72rem; font-family:'JetBrains Mono',monospace;">TARGET</div>
+                <div id="xai-heat-layer" style="position:absolute; inset:0; background:radial-gradient(circle at 50% 50%, rgba(239,68,68,0.85) 0%, rgba(245,158,11,0.65) 24%, rgba(16,185,129,0.35) 45%, transparent 68%); opacity:0.65; pointer-events:none;"></div>
+              </div>
+              <div style="margin-top:0.75rem;">
+                <div style="display:flex; justify-content:space-between; font-size:0.72rem; color:#94A3B8; margin-bottom:0.25rem;">
+                  <span data-i18n="xai_orig">Original Image</span>
+                  <span id="xai-pct-lbl" style="color:#38BDF8; font-family:'JetBrains Mono',monospace;">65%</span>
+                  <span data-i18n="xai_heat">Eigen-CAM Heatmap</span>
+                </div>
+                <input type="range" min="0" max="100" value="65" oninput="document.getElementById('xai-heat-layer').style.opacity=this.value/100; document.getElementById('xai-pct-lbl').textContent=this.value+'%';" style="width:100%; accent-color:#3B82F6;" />
+              </div>
+              <p style="font-size:0.75rem; color:#94A3B8; margin-top:0.55rem;" data-i18n="st_xai_cap">
+                Prove <strong>where</strong> the AI looks before production. Catch background bias &amp; export VLM-explained heatmaps.
+              </p>
+            </div>
           </div>
           <div id="stage-arch" class="stage-pane">
             <img class="stage-img" src="./docs/media/architecture.jpeg" alt="NeuralForge AI Architecture" />
@@ -379,14 +403,20 @@
         </table>
       </div>
 
-      <div class="grid-2">
+      <div class="grid-3" style="margin-top: 1.25rem;">
         <div class="card">
-          <h3 style="margin-bottom:0.7rem;" data-i18n="arch_card">Decoupled Microservices Architecture</h3>
+          <h3 style="margin-bottom:0.45rem; color:var(--blue);" data-i18n="xai_card_t">Explainable AI (XAI) — Zero Black Boxes</h3>
+          <p style="font-size:0.88rem; color:var(--text-soft);" data-i18n="xai_card_d">
+            Regulators and industrial QA teams demand proof. Every model is audited with <strong>Eigen-CAM heatmaps</strong>, an interactive browser opacity slider, and causal Deletion/Insertion AUC metrics to guarantee the AI focuses on real defects — not background noise.
+          </p>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:0.45rem; color:var(--blue);" data-i18n="arch_card">Decoupled Microservices Architecture</h3>
           <img src="./docs/media/architecture.jpeg" alt="NeuralForge AI Architecture" style="width:100%; border-radius:0.65rem;" />
         </div>
         <div class="card">
-          <h3 style="margin-bottom:0.7rem;" data-i18n="deliv_card">From Raw Images to Boardroom Report</h3>
-          <ul class="feat-list">
+          <h3 style="margin-bottom:0.45rem; color:var(--blue);" data-i18n="deliv_card">From Raw Images to Boardroom Report</h3>
+          <ul class="feat-list" style="margin-bottom:0;">
             <li data-i18n="d_1">Dual UI: Executive summary view &amp; visual Expert telemetry (zero raw JSON).</li>
             <li data-i18n="d_2">Inline PDF report viewer directly inside the browser over MLflow artifacts.</li>
             <li data-i18n="d_3">Annex A with side-by-side (Original | Eigen-CAM) VLM-explained cards.</li>
@@ -402,6 +432,11 @@
         <h2 data-i18n="inst_title">Deploy <span class="grad-text">NeuralForge AI</span> in 2 minutes</h2>
         <p data-i18n="inst_sub">Pick your deployment target and copy the commands. Ready for local Docker workstations and Multi-GPU Kubernetes clusters.</p>
       </div>
+      <div class="card" style="margin-bottom:1.1rem; border-color:rgba(245,158,11,0.45); padding:0.9rem 1.15rem;">
+        <span style="font-size:0.86rem; color:var(--text-soft);" data-i18n="inst_lic_notice">
+          <strong>Licensing Notice:</strong> Installation is <strong>free for personal, academic &amp; non-commercial research (AGPLv3)</strong>. Any commercial, internal corporate, or production company usage requires negotiating a Commercial License (<a href="#enterprise" onclick="switchTab('enterprise')" style="color:var(--blue); font-weight:700;">see Enterprise &amp; Contact</a>).
+        </span>
+      </div>
 
       <div class="subtabs">
         <button class="subtab active" onclick="switchInstall('docker', this)">Docker Compose (Local / PoC)</button>
@@ -411,24 +446,25 @@
 
       <div id="inst-docker" class="code-box">
         <button class="copy-btn" onclick="copyCode('code-docker', this)" data-i18n="btn_copy">Copy</button>
-        <pre id="code-docker">git clone https://github.com/wisrovi/NeuralForgeAI.git
-cd NeuralForgeAI/UI
-docker compose up -d --build
-# Open Dashboard at http://localhost:4173</pre>
+        <pre id="code-docker">git clone https://github.com/wisrovi/wyoloservice2_production.git
+cd "wyoloservice2_production/01 control_server"
+docker compose up -d
+# Optional GPU worker node: cd "../02 workers" &amp;&amp; docker compose up -d</pre>
       </div>
 
       <div id="inst-k8s" class="code-box" style="display:none;">
         <button class="copy-btn" onclick="copyCode('code-k8s', this)" data-i18n="btn_copy">Copy</button>
         <pre id="code-k8s">git clone https://github.com/wisrovi/wyoloservice2_production.git
 cd "wyoloservice2_production/04 server k8s/manifests"
-kubectl apply -f 01-configmap.yaml -f 02-api-deployment.yaml -f 04-ui-deployment.yaml
-kubectl apply -f 05-ollama-vlm.yaml -f 06-network-policy-deny-internet-egress.yaml</pre>
+kubectl apply -f 01-configmap.yaml -f 02-api-deployment.yaml -f 03-manager-deployment.yaml -f 04-ui-deployment.yaml
+kubectl apply -f 05-ollama-vlm.yaml -f 06-network-policy-deny-internet-egress.yaml
+# GPU Workers: cd "../../03 workers k8s" &amp;&amp; ./deploy.sh</pre>
       </div>
 
       <div id="inst-mcp" class="code-box" style="display:none;">
         <button class="copy-btn" onclick="copyCode('code-mcp', this)" data-i18n="btn_copy">Copy</button>
-        <pre id="code-mcp">git clone https://github.com/wisrovi/wyoloservice2_mcp.git
-cd wyoloservice2_mcp &amp;&amp; pip install -e .
+        <pre id="code-mcp">pip install wyoloservice-mcp
+wyolo-mcp
 # Connect your AI assistant to neuralforge-mcp to launch &amp; audit live studies</pre>
       </div>
     </section>
@@ -440,19 +476,33 @@ cd wyoloservice2_mcp &amp;&amp; pip install -e .
         <p data-i18n="sci_sub">Every forensic module built into NeuralForge AI powers reproducible research across XAI faithfulness, domain shift, and zero-trust MLOps.</p>
       </div>
 
-      <div class="grid-3" style="margin-bottom: 1.5rem;">
-        <div class="card">
-          <h4 style="color:var(--blue); margin-bottom:0.4rem;" data-i18n="p1_t">Quantitative XAI &amp; Faithfulness</h4>
-          <p style="font-size:0.86rem; color:var(--muted);" data-i18n="p1_d">Objective Deletion AUC &amp; Insertion AUC evaluation on Eigen-CAM and Grad-CAM++ to prove causal attribution.</p>
-        </div>
-        <div class="card">
-          <h4 style="color:var(--blue); margin-bottom:0.4rem;" data-i18n="p2_t">Robustness &amp; Domain Shift (FID)</h4>
-          <p style="font-size:0.86rem; color:var(--muted);" data-i18n="p2_d">Predicting accuracy drop across domains (Day → Night) and measuring resilience against noise &amp; FGSM attacks.</p>
-        </div>
-        <div class="card">
-          <h4 style="color:var(--blue); margin-bottom:0.4rem;" data-i18n="p3_t">Air-Gapped VLM Reporting</h4>
-          <p style="font-size:0.86rem; color:var(--muted);" data-i18n="p3_d">Autonomous Word/PDF engineering synthesis and closed-loop <code>config_train.yaml</code> advisory without internet.</p>
-        </div>
+      <div class="table-wrap" style="margin-bottom: 1.5rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th data-i18n="sci_th_title">Research Track / Paper</th>
+              <th data-i18n="sci_th_mod">Platform Module</th>
+              <th data-i18n="sci_th_ven">Target Venue</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>01</td><td><strong>Distributed Multi-GPU Vision MLOps at Scale</strong></td><td>Celery + Redis + K8s Ephemeral Pods</td><td>MLSys</td></tr>
+            <tr><td>02</td><td><strong>Quantitative XAI Faithfulness (Eigen-CAM &amp; Deletion/Insertion AUC)</strong></td><td><code>ImageECamYOLO</code> + <code>QuantitativeXAIValidator</code></td><td>ICCV / CVPR XAI</td></tr>
+            <tr><td>03</td><td><strong>Adversarial FGSM &amp; Sensor Noise Robustness Auditing</strong></td><td><code>AdversarialAttackTester</code> + <code>RobustnessNoiseEvaluator</code></td><td>ICLR / IEEE S&amp;P</td></tr>
+            <tr><td>04</td><td><strong>Predicting Downstream Degradation Under Domain Shift (FID)</strong></td><td><code>CrossDomainGeneralizer</code> (Paper C)</td><td>WACV / IROS</td></tr>
+            <tr><td>05</td><td><strong>Statistical Rigor via Bootstrap 95% Confidence Intervals</strong></td><td><code>BootstrapEvaluator</code></td><td>JMLR / IEEE Trans.</td></tr>
+            <tr><td>06</td><td><strong>Failure-Mode Taxonomy &amp; Hard-Example Mining</strong></td><td><code>OutlierFailureAnalyzer</code></td><td>ECCV Workshop</td></tr>
+            <tr><td>07</td><td><strong>Latent Feature Space Separability &amp; Cohesion (Silhouette)</strong></td><td><code>FeatureRepresentationAnalyzer</code></td><td>NeurIPS</td></tr>
+            <tr><td>08</td><td><strong>Epistemic Uncertainty &amp; ECE Calibration in Vision</strong></td><td><code>UncertaintyQuantifier</code></td><td>ICML</td></tr>
+            <tr><td>09</td><td><strong>Model Complexity Profiling &amp; Edge Latency (GFLOPs / TensorRT)</strong></td><td><code>ModelComplexityProfiler</code></td><td>IEEE IPDPS</td></tr>
+            <tr><td>10</td><td><strong>Generative LaTeX Table Export for Reproducible Publishing</strong></td><td><code>LatexExporter</code></td><td>SciPy / JORS</td></tr>
+            <tr><td>11</td><td><strong>WPipe: Declarative DAG Microservice Orchestration</strong></td><td>Corporate <code>wpipe</code> Engine</td><td>SoftwareX</td></tr>
+            <tr><td>12</td><td><strong>Autonomous Multi-Module Evaluation Framework (Paper D)</strong></td><td>Full 14-Step Post-Train Pipeline</td><td>CVPR / ICCV</td></tr>
+            <tr><td>13</td><td><strong>Air-Gapped Zero-Trust MLOps &amp; Offline VLM Reporting</strong></td><td><code>NetworkPolicy</code> + <code>ollama-svc</code> + Word/PDF</td><td>IEEE Software</td></tr>
+            <tr><td>14</td><td><strong>Closed-Loop Hyperparameter Advisory from Forensic Audits</strong></td><td><code>DataQualityStep</code> + <code>hyperparam_advisor</code></td><td>NeurIPS MLOps</td></tr>
+          </tbody>
+        </table>
       </div>
 
       <div class="code-box">
@@ -475,27 +525,27 @@ cd wyoloservice2_mcp &amp;&amp; pip install -e .
 
       <div class="grid-3" style="margin-bottom: 1.8rem;">
         <div class="card">
-          <span class="brand-badge">Community (AGPLv3)</span>
-          <div class="price" data-i18n="pl1_p">Free</div>
-          <p style="font-size:0.84rem; color:var(--muted);" data-i18n="pl1_d">For researchers, universities &amp; open evaluation.</p>
+          <span class="brand-badge">Personal / Academic (AGPLv3)</span>
+          <div class="price" data-i18n="pl1_p">Free (Personal Use)</div>
+          <p style="font-size:0.84rem; color:var(--muted);" data-i18n="pl1_d">Strictly for personal projects, universities &amp; non-commercial research.</p>
           <ul class="feat-list">
             <li data-i18n="pl1_f1">Full ecosystem source code</li>
             <li data-i18n="pl1_f2">WPipe + XAI + MLflow pipeline</li>
             <li data-i18n="pl1_f3">Automated Word &amp; PDF reports</li>
           </ul>
-          <button class="btn-ghost" style="width:100%;" onclick="switchTab('instalar')" data-i18n="pl1_btn">Start Free</button>
+          <button class="btn-ghost" style="width:100%;" onclick="switchTab('instalar')" data-i18n="pl1_btn">Install for Personal Use</button>
         </div>
 
         <div class="card plan-featured">
           <span class="brand-badge">Business Commercial</span>
-          <div class="price" data-i18n="pl2_p">Commercial License</div>
-          <p style="font-size:0.84rem; color:var(--muted);" data-i18n="pl2_d">For companies embedding NeuralForge AI in private products.</p>
+          <div class="price" data-i18n="pl2_p">Negotiated License</div>
+          <p style="font-size:0.84rem; color:var(--muted);" data-i18n="pl2_d">Required for any company, commercial product, or private enterprise deployment.</p>
           <ul class="feat-list">
             <li data-i18n="pl2_f1">Commercial exemption from AGPLv3</li>
             <li data-i18n="pl2_f2">White-label corporate Word/PDF templates</li>
             <li data-i18n="pl2_f3">Docker &amp; Kubernetes deployment support</li>
           </ul>
-          <a href="#contact-form" class="btn-primary" style="display:block; text-align:center;" data-i18n="pl2_btn">Request License</a>
+          <a href="#contact-form" class="btn-primary" style="display:block; text-align:center;" data-i18n="pl2_btn">Negotiate License</a>
         </div>
 
         <div class="card">
@@ -532,11 +582,19 @@ cd wyoloservice2_mcp &amp;&amp; pip install -e .
           </div>
           <textarea id="c-msg" rows="3" placeholder="Tell me about your dataset volume, GPU cluster, or goal..." data-i18n-ph="ph_msg" style="margin-bottom:0.9rem;"></textarea>
           <div class="cta-row" style="margin-bottom:0;">
-            <button type="submit" class="btn-primary" data-i18n="ct_send">Send Request via Email</button>
+            <button type="submit" class="btn-primary" data-i18n="ct_send">Generate &amp; Send Request (ceo@wisrovi.dev)</button>
             <a class="btn-ghost" href="https://wisrovi.dev" target="_blank" rel="noreferrer" data-i18n="ct_portal">Official Portal (wisrovi.dev)</a>
             <a class="btn-ghost" href="https://linkedin.com/in/wisrovi-rodriguez" target="_blank" rel="noreferrer">LinkedIn</a>
           </div>
         </form>
+        <div id="contact-status" style="display:none; margin-top:1rem; padding:1rem; border-radius:0.7rem; background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.35);">
+          <div style="font-weight:700; color:var(--emerald); margin-bottom:0.4rem;" id="contact-status-title">Request prepared &amp; copied to clipboard!</div>
+          <pre id="contact-preview" style="white-space:pre-wrap; font-size:0.8rem; color:var(--text-soft); margin-bottom:0.75rem;"></pre>
+          <div class="cta-row" style="margin-bottom:0;">
+            <a id="contact-mailto" href="mailto:ceo@wisrovi.dev" class="btn-primary" style="padding:0.5rem 1rem; font-size:0.82rem;">Open Email Client (ceo@wisrovi.dev)</a>
+            <button type="button" class="btn-ghost" style="padding:0.5rem 1rem; font-size:0.82rem;" onclick="copyContactAgain()">Copy Request Again</button>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -557,9 +615,13 @@ cd wyoloservice2_mcp &amp;&amp; pip install -e .
         hero_pill: "Air-Gapped Production · Multi-GPU Kubernetes · Offline VLM",
         hero_title: 'Stop training blind YOLO weights. Ship <span class="grad-text">certified Vision AI</span>.',
         hero_sub: '<strong>NeuralForge AI</strong> turns raw image folders into distributed Multi-GPU models tuned by Optuna, audited across 14 forensic XAI/robustness checks, and delivered with an <strong>executive Word &amp; PDF engineering report</strong> + next-run <code>config_train.yaml</code> — with 0% cloud dependency.',
-        cta_install: "Deploy Free in 2 Min", cta_vs: "Why NeuralForge vs Plain YOLO →",
+        cta_install: "Install Free (Personal Use)", cta_vs: "Commercial License &amp; Pricing →",
         proof_yolo: "Plain YOLO gives weights", proof_nf: "Cluster + Eigen-CAM + MLflow + Word/PDF + Next YAML",
-        st_report: "Auto Word / PDF", st_arch: "Cluster Architecture", st_live: "Live Metrics & XAI",
+        st_report: "Auto Word / PDF", st_xai: "Explainable AI (XAI)", st_arch: "Cluster Architecture", st_live: "Live Metrics",
+        xai_demo_title: "Eigen-CAM Attention Focus (Interactive)", xai_orig: "Original Image", xai_heat: "Eigen-CAM Heatmap",
+        st_xai_cap: "Prove <strong>where</strong> the AI looks before production. Catch background bias &amp; export VLM-explained heatmaps.",
+        xai_card_t: "Explainable AI (XAI) — Zero Black Boxes",
+        xai_card_d: "Regulators and industrial QA teams demand proof. Every model is audited with <strong>Eigen-CAM heatmaps</strong>, an interactive browser opacity slider, and causal Deletion/Insertion AUC metrics to guarantee the AI focuses on real defects — not background noise.",
         st_report_cap: "Every run auto-generates a branded <strong>.docx / .pdf</strong> report with offline VLM chart explanations.",
         st_arch_cap: "Decoupled React UI, FastAPI Gateway, Celery/Redis queues, ephemeral GPU pods &amp; Ollama VLM.",
         kpi_1: "Distributed execution with public &amp; private queues", kpi_2: "XAI, FGSM attacks, noise, ECE &amp; TensorRT latency",
@@ -584,20 +646,19 @@ cd wyoloservice2_mcp &amp;&amp; pip install -e .
         d_4: "Annex B &amp; C with 300 DPI forensic charts, TensorRT FP16/INT8 latency &amp; glossary.",
         inst_title: 'Deploy <span class="grad-text">NeuralForge AI</span> in 2 minutes',
         inst_sub: "Pick your deployment target and copy the commands. Ready for local Docker workstations and Multi-GPU Kubernetes clusters.",
+        inst_lic_notice: '<strong>Licensing Notice:</strong> Installation is <strong>free for personal, academic &amp; non-commercial research (AGPLv3)</strong>. Any commercial, internal corporate, or production company usage requires negotiating a Commercial License (<a href="#enterprise" onclick="switchTab(\'enterprise\')" style="color:var(--blue); font-weight:700;">see Enterprise &amp; Contact</a>).',
         btn_copy: "Copy", btn_copy_bib: "Copy BibTeX",
         sci_title: 'Validated by <span class="grad-text">14+ Scientific Manuscripts</span>',
         sci_sub: "Every forensic module built into NeuralForge AI powers reproducible research across XAI faithfulness, domain shift, and zero-trust MLOps.",
-        p1_t: "Quantitative XAI &amp; Faithfulness", p1_d: "Objective Deletion AUC &amp; Insertion AUC evaluation on Eigen-CAM and Grad-CAM++ to prove causal attribution.",
-        p2_t: "Robustness &amp; Domain Shift (FID)", p2_d: "Predicting accuracy drop across domains (Day → Night) and measuring resilience against noise &amp; FGSM attacks.",
-        p3_t: "Air-Gapped VLM Reporting", p3_d: "Autonomous Word/PDF engineering synthesis and closed-loop <code>config_train.yaml</code> advisory without internet.",
+        sci_th_title: "Research Track / Paper", sci_th_mod: "Platform Module", sci_th_ven: "Target Venue",
         ent_title: '<span class="grad-text">Open Core</span> Model &amp; Enterprise Licensing',
-        ent_sub: "Free open source for research today; commercial licensing, white-label Word/PDF templates, and turnkey Air-Gapped deployment for industry.",
-        pl1_p: "Free", pl1_d: "For researchers, universities &amp; open evaluation.", pl1_f1: "Full ecosystem source code", pl1_f2: "WPipe + XAI + MLflow pipeline", pl1_f3: "Automated Word &amp; PDF reports", pl1_btn: "Start Free",
-        pl2_p: "Commercial License", pl2_d: "For companies embedding NeuralForge AI in private products.", pl2_f1: "Commercial exemption from AGPLv3", pl2_f2: "White-label corporate Word/PDF templates", pl2_f3: "Docker &amp; Kubernetes deployment support", pl2_btn: "Request License",
+        ent_sub: "Free for personal & academic use today; commercial licensing, white-label Word/PDF templates, and turnkey Air-Gapped deployment for companies.",
+        pl1_p: "Free (Personal Use)", pl1_d: "Strictly for personal projects, universities &amp; non-commercial research.", pl1_f1: "Full ecosystem source code", pl1_f2: "WPipe + XAI + MLflow pipeline", pl1_f3: "Automated Word &amp; PDF reports", pl1_btn: "Install for Personal Use",
+        pl2_p: "Negotiated License", pl2_d: "Required for any company, commercial product, or private enterprise deployment.", pl2_f1: "Commercial exemption from AGPLv3", pl2_f2: "White-label corporate Word/PDF templates", pl2_f3: "Docker &amp; Kubernetes deployment support", pl2_btn: "Negotiate License",
         pl3_p: "Turnkey", pl3_d: "For industrial plants, defense &amp; critical closed networks.", pl3_f1: "On-Premise deployment with zero internet", pl3_f2: "Private VLM + ERP / MES integration", pl3_f3: "Dedicated SLA &amp; team onboarding", pl3_btn: "Book Consultation",
         ct_title: "Contact Me — Bring NeuralForge AI to Your Company",
         ct_sub: "Need a private demo, commercial license, or Multi-GPU On-Premise deployment? Send your request directly:",
-        ct_send: "Send Request via Email", ct_portal: "Official Portal (wisrovi.dev)", ft_by: "Created by",
+        ct_send: "Generate &amp; Send Request (ceo@wisrovi.dev)", ct_portal: "Official Portal (wisrovi.dev)", ft_by: "Created by",
         ph_name: "Full name", ph_comp: "Company / Organization", ph_email: "Work email", ph_msg: "Tell me about your dataset volume, GPU cluster, or goal..."
       },
       es: {
@@ -605,9 +666,13 @@ cd wyoloservice2_mcp &amp;&amp; pip install -e .
         hero_pill: "Producción Air-Gapped · Kubernetes Multi-GPU · VLM Offline",
         hero_title: 'Deja de entrenar pesos YOLO a ciegas. Entrega <span class="grad-text">Visión IA Certificada</span>.',
         hero_sub: '<strong>NeuralForge AI</strong> convierte carpetas de imágenes en modelos distribuidos Multi-GPU optimizados con Optuna, auditados en 14 módulos forenses XAI/robustez y entregados con un <strong>informe ejecutivo Word y PDF</strong> + próximo <code>config_train.yaml</code> — sin depender de la nube.',
-        cta_install: "Instalar Gratis en 2 Min", cta_vs: "Por qué NeuralForge vs YOLO →",
+        cta_install: "Instalar Gratis (Uso Personal)", cta_vs: "Licencia Comercial y Planes →",
         proof_yolo: "YOLO suelto te da solo pesos", proof_nf: "Clúster + Eigen-CAM + MLflow + Word/PDF + Próximo YAML",
-        st_report: "Word / PDF Automático", st_arch: "Arquitectura Clúster", st_live: "Métricas &amp; XAI en Vivo",
+        st_report: "Word / PDF Automático", st_xai: "IA Explicable (XAI)", st_arch: "Arquitectura Clúster", st_live: "Métricas en Vivo",
+        xai_demo_title: "Foco de Atención Eigen-CAM (Interactivo)", xai_orig: "Imagen Original", xai_heat: "Mapa de Calor Eigen-CAM",
+        st_xai_cap: "Demuestra <strong>dónde mira</strong> la IA antes de pasar a producción. Detecta sesgos de fondo y exporta explicaciones VLM.",
+        xai_card_t: "IA Explicable (XAI) — Cero Cajas Negras",
+        xai_card_d: "Auditores y equipos de calidad industrial exigen pruebas. Cada modelo se audita con <strong>mapas de calor Eigen-CAM</strong>, slider interactivo en navegador y métricas causales Deletion/Insertion AUC para garantizar que la IA mira el defecto real y no el fondo.",
         st_report_cap: "Cada ejecución autogenera su informe <strong>.docx / .pdf</strong> con explicaciones de gráficas mediante VLM offline.",
         st_arch_cap: "UI React desacoplada, API Gateway FastAPI, colas Celery/Redis, pods GPU efímeros y Ollama VLM.",
         kpi_1: "Ejecución distribuida con colas públicas y privadas", kpi_2: "XAI, ataques FGSM, ruido, ECE y latencia TensorRT",
@@ -632,20 +697,19 @@ cd wyoloservice2_mcp &amp;&amp; pip install -e .
         d_4: "Anexo B y C con gráficos a 300 DPI, latencia TensorRT FP16/INT8 y glosario técnico.",
         inst_title: 'Instala <span class="grad-text">NeuralForge AI</span> en 2 minutos',
         inst_sub: "Elige tu entorno de despliegue y copia los comandos. Listo para Docker local y clústeres Kubernetes Multi-GPU.",
+        inst_lic_notice: '<strong>Aviso de Licencia:</strong> La instalación es <strong>gratuita únicamente para uso personal, académico o investigación no comercial (AGPLv3)</strong>. Todo uso empresarial, privado o en producción requiere negociar una Licencia Comercial (<a href="#enterprise" onclick="switchTab(\'enterprise\')" style="color:var(--blue); font-weight:700;">ver Enterprise y Contáctame</a>).',
         btn_copy: "Copiar", btn_copy_bib: "Copiar BibTeX",
         sci_title: 'Validado por <span class="grad-text">14+ Manuscritos Científicos</span>',
         sci_sub: "Cada módulo forense de NeuralForge AI impulsa investigación reproducible en fidelidad XAI, cambio de dominio y MLOps Zero-Trust.",
-        p1_t: "XAI Cuantitativo &amp; Fidelidad", p1_d: "Evaluación objetiva con Deletion AUC e Insertion AUC sobre Eigen-CAM y Grad-CAM++ para validar causalidad.",
-        p2_t: "Robustez &amp; Domain Shift (FID)", p2_d: "Predicción de caída de precisión entre dominios (Day → Night) y resiliencia ante ruido y ataques FGSM.",
-        p3_t: "Informes VLM Air-Gapped", p3_d: "Síntesis autónoma en Word/PDF y recomendación cerrada de <code>config_train.yaml</code> sin internet.",
+        sci_th_title: "Línea de Investigación / Paper", sci_th_mod: "Módulo en Plataforma", sci_th_ven: "Venue Objetivo",
         ent_title: 'Modelo <span class="grad-text">Open Core</span> &amp; Licenciamiento Enterprise',
-        ent_sub: "Código abierto gratuito para I+D hoy; licencias comerciales, marca blanca en Word/PDF y despliegue llave en mano para empresas.",
-        pl1_p: "Gratis", pl1_d: "Para investigadores, universidades y pruebas abiertas.", pl1_f1: "Código fuente completo del ecosistema", pl1_f2: "Pipeline WPipe + XAI + MLflow", pl1_f3: "Informes Word y PDF automáticos", pl1_btn: "Empezar Gratis",
-        pl2_p: "Licencia Comercial", pl2_d: "Para empresas que integran NeuralForge AI en productos privados.", pl2_f1: "Exención comercial de licencia AGPLv3", pl2_f2: "Plantillas corporativas Word/PDF marca blanca", pl2_f3: "Soporte de despliegue Docker y Kubernetes", pl2_btn: "Solicitar Licencia",
+        ent_sub: "Gratuito para uso personal/académico hoy; licencia comercial negociada, marca blanca en Word/PDF y despliegue llave en mano para empresas.",
+        pl1_p: "Gratis (Uso Personal)", pl1_d: "Estrictamente para proyectos personales, universidades e investigación no comercial.", pl1_f1: "Código fuente completo del ecosistema", pl1_f2: "Pipeline WPipe + XAI + MLflow", pl1_f3: "Informes Word y PDF automáticos", pl1_btn: "Instalar (Uso Personal)",
+        pl2_p: "Licencia Negociada", pl2_d: "Obligatoria para cualquier empresa, producto comercial o despliegue corporativo privado.", pl2_f1: "Exención comercial de licencia AGPLv3", pl2_f2: "Plantillas corporativas Word/PDF marca blanca", pl2_f3: "Soporte de despliegue Docker y Kubernetes", pl2_btn: "Negociar Licencia",
         pl3_p: "Llave en Mano", pl3_d: "Para planta industrial, defensa y redes críticas cerradas.", pl3_f1: "Despliegue On-Premise sin salida a internet", pl3_f2: "VLM privado + integración ERP / MES", pl3_f3: "SLA dedicado y formación de equipos", pl3_btn: "Agendar Consultoría",
         ct_title: "Contáctame — Lleva NeuralForge AI a tu Empresa",
         ct_sub: "¿Necesitas una demo privada, licencia comercial o despliegue On-Premise Multi-GPU? Envía tu solicitud directa:",
-        ct_send: "Enviar Solicitud por Correo", ct_portal: "Portal Oficial (wisrovi.dev)", ft_by: "Creado por",
+        ct_send: "Generar y Enviar Solicitud (ceo@wisrovi.dev)", ct_portal: "Portal Oficial (wisrovi.dev)", ft_by: "Creado por",
         ph_name: "Nombre y apellidos", ph_comp: "Empresa / Organización", ph_email: "Correo corporativo", ph_msg: "Cuéntame tu volumen de datos, clúster GPU u objetivo..."
       }
     };
@@ -685,7 +749,7 @@ cd wyoloservice2_mcp &amp;&amp; pip install -e .
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     function switchStage(kind, btn) {
-      ['report', 'arch', 'live'].forEach(k => {
+      ['report', 'xai', 'arch', 'live'].forEach(k => {
         document.getElementById('stage-' + k).classList.toggle('active', k === kind);
       });
       document.querySelectorAll('.stage-tab').forEach(b => b.classList.remove('active'));
@@ -706,6 +770,11 @@ cd wyoloservice2_mcp &amp;&amp; pip install -e .
         setTimeout(() => { btn.innerText = prev; }, 1600);
       });
     }
+    let lastContactBody = '';
+    function copyContactAgain() {
+      if (!lastContactBody) return;
+      navigator.clipboard.writeText(lastContactBody).catch(() => {});
+    }
     function submitContact(e) {
       e.preventDefault();
       const name = document.getElementById('c-name').value;
@@ -713,9 +782,18 @@ cd wyoloservice2_mcp &amp;&amp; pip install -e .
       const email = document.getElementById('c-email').value;
       const interest = document.getElementById('c-interest').value;
       const msg = document.getElementById('c-msg').value;
+      lastContactBody = `To: ceo@wisrovi.dev\nSubject: [NeuralForge AI] ${interest} - ${comp}\n\nName: ${name}\nCompany: ${comp}\nEmail: ${email}\nInterest: ${interest}\n\nDetails:\n${msg || '-'}`;
       const subject = encodeURIComponent(`[NeuralForge AI] ${interest} - ${comp}`);
       const body = encodeURIComponent(`Name: ${name}\nCompany: ${comp}\nEmail: ${email}\nInterest: ${interest}\n\nDetails:\n${msg}`);
-      window.location.href = `mailto:ceo@wisrovi.dev?subject=${subject}&body=${body}`;
+      const mailHref = `mailto:ceo@wisrovi.dev?subject=${subject}&body=${body}`;
+      document.getElementById('contact-preview').textContent = lastContactBody;
+      document.getElementById('contact-mailto').setAttribute('href', mailHref);
+      document.getElementById('contact-status-title').textContent = curLang === 'es'
+        ? '✓ Solicitud generada y copiada al portapapeles (enviar a ceo@wisrovi.dev)'
+        : '✓ Request generated & copied to clipboard (send to ceo@wisrovi.dev)';
+      document.getElementById('contact-status').style.display = 'block';
+      navigator.clipboard.writeText(lastContactBody).catch(() => {});
+      window.location.href = mailHref;
     }
 
     applyTheme(curTheme);
