@@ -18,3 +18,5 @@ data:
   VITE_REDIS_TRACKING_URL: "http://192.168.10.252:23438"
   VITE_FILEBROWSER_URL: "http://192.168.10.252:23448/"
   CIFS_USER: "wisrovi"
+  OLLAMA_URL: "http://ollama-svc.train-service.svc.cluster.local:11434"
+  OLLAMA_MODEL: "moondream"
