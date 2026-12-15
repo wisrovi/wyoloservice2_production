@@ -331,22 +331,22 @@
           <div id="stage-live" class="stage-pane">
             <div class="telemetry-sim">
               <div style="display:flex; justify-content:space-between; margin-bottom:0.75rem; color:#38BDF8; font-weight:700;">
-                <span>STUDY: industrial_defect_v2</span><span>STATUS: CERTIFIED</span>
+                <span>STUDY: component_detection (yolov8n.pt · 2 epochs)</span><span>MLFLOW RUN: e961c79c</span>
               </div>
               <div class="bar-row">
-                <div class="bar-head"><span>mAP@50 (B)</span><span>94.8%</span></div>
-                <div class="bar-track"><div class="bar-fill" style="width:94.8%; background:var(--emerald);"></div></div>
+                <div class="bar-head"><span>Precision (B)</span><span>99.33% (0.9933)</span></div>
+                <div class="bar-track"><div class="bar-fill" style="width:99.33%; background:var(--emerald);"></div></div>
               </div>
               <div class="bar-row">
-                <div class="bar-head"><span>Eigen-CAM Deletion AUC (Lower=Better)</span><span>0.162</span></div>
-                <div class="bar-track"><div class="bar-fill" style="width:16.2%; background:var(--cyan);"></div></div>
+                <div class="bar-head"><span>mAP@50 (B)</span><span>66.23% (0.6623)</span></div>
+                <div class="bar-track"><div class="bar-fill" style="width:66.23%; background:var(--cyan);"></div></div>
               </div>
               <div class="bar-row">
-                <div class="bar-head"><span>Calibration Error (ECE)</span><span>0.028</span></div>
-                <div class="bar-track"><div class="bar-fill" style="width:28%; background:var(--blue);"></div></div>
+                <div class="bar-head"><span>mAP@50-95 (B)</span><span>40.06% (0.4006)</span></div>
+                <div class="bar-track"><div class="bar-fill" style="width:40.06%; background:var(--blue);"></div></div>
               </div>
               <div style="margin-top:0.85rem; padding-top:0.65rem; border-top:1px solid #1E293B; color:#94A3B8; font-size:0.74rem;">
-                ✓ Artifacts: <code>report.docx</code> · <code>report.pdf</code> · <code>config_train.yaml</code> · <code>10x Eigen-CAM</code>
+                ✓ Real MLflow Artifacts: <code>component_detection_report.docx</code> (3.51 MB) · <code>.pdf</code> (3.65 MB) · <code>config_train.yaml</code> · <code>10x Eigen-CAM</code>
               </div>
             </div>
           </div>
