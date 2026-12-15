@@ -6,7 +6,29 @@
   <title>NeuralForge AI v2 | Certified, Explainable &amp; Air-Gapped Vision MLOps</title>
   <meta name="description" content="Stop training blind YOLO weights. Ship distributed Multi-GPU models with Eigen-CAM XAI, Optuna optimization, 14-point forensic audits, and automated Word/PDF VLM reports." />
   <meta name="author" content="William Steve Rodriguez Villamizar (wisrovi)" />
+  <link rel="canonical" href="https://neuralforge.wisrovi.dev/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://neuralforge.wisrovi.dev/" />
+  <meta property="og:title" content="NeuralForge AI v2 | Certified, Explainable &amp; Air-Gapped Vision MLOps" />
+  <meta property="og:description" content="Distributed Multi-GPU Vision MLOps with Eigen-CAM XAI, Optuna tuning, 14 forensic audits, and automated Word/PDF VLM reports." />
+  <meta property="og:image" content="https://neuralforge.wisrovi.dev/media/og-banner-dark.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NeuralForge AI v2 | Certified Vision MLOps" />
+  <meta name="twitter:description" content="Stop training blind YOLO weights. Ship audited, explainable Vision AI with automated Word &amp; PDF reports." />
+  <meta name="twitter:image" content="https://neuralforge.wisrovi.dev/media/og-banner-dark.jpg" />
   <link rel="icon" type="image/png" href="./media/icono-transparente.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "NeuralForge AI v2",
+    "operatingSystem": "Linux, Docker, Kubernetes",
+    "applicationCategory": "DeveloperApplication",
+    "url": "https://neuralforge.wisrovi.dev/",
+    "author": { "@type": "Person", "name": "William Steve Rodriguez Villamizar" },
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -290,6 +312,7 @@
           <div class="stage-tabs">
             <button class="stage-tab active" onclick="switchStage('report', this)" data-i18n="st_report">Auto Word / PDF</button>
             <button class="stage-tab" onclick="switchStage('xai', this)" data-i18n="st_xai">Explainable AI (XAI)</button>
+            <button class="stage-tab" onclick="switchStage('flow', this)" data-i18n="st_flow">Workflow GIF</button>
             <button class="stage-tab" onclick="switchStage('arch', this)" data-i18n="st_arch">Cluster Architecture</button>
             <button class="stage-tab" onclick="switchStage('live', this)" data-i18n="st_live">Live Metrics</button>
           </div>
@@ -298,6 +321,9 @@
             <p style="font-size:0.78rem; color:var(--muted); margin-top:0.6rem; text-align:center;" data-i18n="st_report_cap">
               Every run auto-generates a branded <strong>.docx / .pdf</strong> report with offline VLM chart explanations.
             </p>
+            <div style="text-align:center; margin-top:0.65rem;">
+              <a href="./media/sample_report.pdf" download="NeuralForge_AI_Sample_Report.pdf" class="btn-ghost" style="padding:0.45rem 0.9rem; font-size:0.8rem; border-color:rgba(0,242,254,0.45); color:var(--cyan);" data-i18n="dl_pdf">⬇ Download Sample Report (.pdf)</a>
+            </div>
           </div>
           <div id="stage-xai" class="stage-pane">
             <div class="telemetry-sim" style="padding:1rem;">
@@ -322,6 +348,12 @@
               </p>
             </div>
           </div>
+          <div id="stage-flow" class="stage-pane">
+            <img class="stage-img" src="./media/icono-animado.gif" alt="NeuralForge AI End-to-End Lifecycle" />
+            <p style="font-size:0.78rem; color:var(--muted); margin-top:0.6rem; text-align:center;" data-i18n="st_flow_cap">
+              End-to-end flow: Dataset Upload → Optuna Multi-GPU Pods → Eigen-CAM XAI → 14 Audits → Word/PDF Report.
+            </p>
+          </div>
           <div id="stage-arch" class="stage-pane">
             <img class="stage-img" src="./media/architecture.jpeg" alt="NeuralForge AI Architecture" />
             <p style="font-size:0.78rem; color:var(--muted); margin-top:0.6rem; text-align:center;" data-i18n="st_arch_cap">
@@ -345,8 +377,9 @@
                 <div class="bar-head"><span>Eigen-CAM Deletion AUC / Insertion AUC</span><span>0.5020 / 0.4980</span></div>
                 <div class="bar-track"><div class="bar-fill" style="width:50.2%; background:var(--blue);"></div></div>
               </div>
-              <div style="margin-top:0.85rem; padding-top:0.65rem; border-top:1px solid #1E293B; color:#94A3B8; font-size:0.74rem;">
-                ✓ Real MLflow Run <code>be6a8a90</code>: <code>10x Eigen-CAM</code> · <code>quantitative_xai</code> · <code>Optuna Tuned</code>
+              <div style="margin-top:0.85rem; padding-top:0.65rem; border-top:1px solid #1E293B; color:#94A3B8; font-size:0.74rem; line-height:1.45;">
+                <div>✓ Real MLflow Run <code>be6a8a90</code>: <code>10x Eigen-CAM</code> · <code>quantitative_xai</code> · <code>Optuna Tuned</code></div>
+                <div style="margin-top:0.3rem; color:#CBD5E1;" data-i18n="auc_note">Note: On uniform rubber-fiber textures without sharp object edges, gradual spatial perturbation yields ~0.50 Deletion/Insertion AUC despite 97.01% Top-1 accuracy.</div>
               </div>
             </div>
           </div>
@@ -358,6 +391,15 @@
         <div class="card"><div class="kpi-val">14 Audits</div><div class="kpi-lbl" data-i18n="kpi_2">XAI, FGSM attacks, noise, ECE &amp; TensorRT latency</div></div>
         <div class="card"><div class="kpi-val">0% Cloud</div><div class="kpi-lbl" data-i18n="kpi_3">Zero-Trust Air-Gapped pods with local Ollama VLM</div></div>
         <div class="card"><div class="kpi-val">Word + PDF</div><div class="kpi-lbl" data-i18n="kpi_4">Executive report &amp; next config_train.yaml per run</div></div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:0.55rem; justify-content:center; margin-top:1.2rem;">
+        <span class="pill" style="margin-bottom:0; font-size:0.74rem;">WPipe DAG</span>
+        <span class="pill" style="margin-bottom:0; font-size:0.74rem;">YOLO26 / YOLOv11</span>
+        <span class="pill" style="margin-bottom:0; font-size:0.74rem;">MLflow + MinIO S3</span>
+        <span class="pill" style="margin-bottom:0; font-size:0.74rem;">Kubernetes NetworkPolicy</span>
+        <span class="pill" style="margin-bottom:0; font-size:0.74rem;">Ollama Offline VLM</span>
+        <span class="pill" style="margin-bottom:0; font-size:0.74rem;">TensorRT FP16 / INT8</span>
       </div>
 
       <div class="grid-2" style="margin-top: 1.4rem;">
@@ -422,6 +464,33 @@
             <li data-i18n="d_3">Annex A with side-by-side (Original | Eigen-CAM) VLM-explained cards.</li>
             <li data-i18n="d_4">Annex B &amp; C with 300 DPI forensic charts, TensorRT FP16/INT8 latency &amp; glossary.</li>
           </ul>
+          <div style="margin-top:0.9rem;">
+            <a href="./media/sample_report.pdf" download="NeuralForge_AI_Sample_Report.pdf" class="btn-primary" style="padding:0.55rem 1.05rem; font-size:0.84rem;" data-i18n="dl_pdf">⬇ Download Sample Report (.pdf)</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:1.25rem; border-color:rgba(0,242,254,0.28);">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem;">
+          <div style="flex:1 1 280px;">
+            <h3 style="margin-bottom:0.25rem; color:var(--cyan);" data-i18n="roi_title">Interactive Engineering ROI Calculator</h3>
+            <p style="font-size:0.84rem; color:var(--muted); margin-bottom:0.75rem;" data-i18n="roi_sub">Estimate monthly ML engineering hours saved by automating XAI, Optuna tuning, and client Word/PDF reporting.</p>
+            <label style="font-size:0.84rem; color:var(--text-soft); display:flex; justify-content:space-between; margin-bottom:0.35rem;">
+              <span data-i18n="roi_runs_lbl">Monthly training studies:</span>
+              <strong id="roi-runs-val" style="color:var(--cyan); font-family:'JetBrains Mono',monospace;">20</strong>
+            </label>
+            <input id="roi-runs" type="range" min="2" max="100" value="20" oninput="updateRoi()" style="width:100%; accent-color:var(--cyan); cursor:ew-resize;" />
+          </div>
+          <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+            <div style="padding:0.85rem 1.15rem; border-radius:0.7rem; background:var(--surface-2); border:1px solid var(--border); min-width:150px; text-align:center;">
+              <div id="roi-hours" style="font-size:1.5rem; font-weight:800; color:var(--emerald);">90 h</div>
+              <div style="font-size:0.76rem; color:var(--muted);" data-i18n="roi_hrs_lbl">Engineering hours saved / mo</div>
+            </div>
+            <div style="padding:0.85rem 1.15rem; border-radius:0.7rem; background:var(--surface-2); border:1px solid var(--border); min-width:150px; text-align:center;">
+              <div id="roi-docs" style="font-size:1.5rem; font-weight:800; color:var(--blue);">20</div>
+              <div style="font-size:0.76rem; color:var(--muted);" data-i18n="roi_docs_lbl">Word/PDF reports auto-built</div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -467,6 +536,28 @@ kubectl apply -f 05-ollama-vlm.yaml -f 06-network-policy-deny-internet-egress.ya
 wyolo-mcp
 # Connect your AI assistant to neuralforge-mcp to launch &amp; audit live studies</pre>
       </div>
+
+      <div class="grid-2" style="margin-top:1.35rem;">
+        <div class="card">
+          <h3 style="margin-bottom:0.45rem; color:var(--cyan);" data-i18n="hw_title">Minimum Hardware Requirements</h3>
+          <p style="font-size:0.84rem; color:var(--muted); margin-bottom:0.7rem;" data-i18n="hw_sub">Verified specs for running training pods plus offline Ollama VLM reporting without bottlenecks:</p>
+          <ul class="feat-list" style="margin-bottom:0;">
+            <li data-i18n="hw_1"><strong>GPU:</strong> NVIDIA GPU with CUDA 12+ &amp; NVIDIA Container Toolkit.</li>
+            <li data-i18n="hw_2"><strong>VRAM:</strong> 8 GB+ VRAM (recommended 12 GB+ for concurrent local VLM).</li>
+            <li data-i18n="hw_3"><strong>RAM &amp; Disk:</strong> 16 GB System RAM · 40 GB SSD for Docker images &amp; MLflow artifacts.</li>
+            <li data-i18n="hw_4"><strong>OS:</strong> Ubuntu 22.04+ / Debian with Docker Engine 24+ or Kubernetes v1.28+.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:0.45rem; color:var(--blue);" data-i18n="repos_title">Official Ecosystem Repositories</h3>
+          <p style="font-size:0.84rem; color:var(--muted); margin-bottom:0.75rem;" data-i18n="repos_sub">Inspect the production manifests, MCP bridge, and declarative WPipe orchestration engine:</p>
+          <div style="display:flex; flex-direction:column; gap:0.55rem;">
+            <a class="btn-ghost" style="justify-content:space-between; display:flex;" href="https://github.com/wisrovi/wyoloservice2_production" target="_blank" rel="noreferrer"><span>📦 wyoloservice2_production</span><span style="color:var(--cyan);">K8s &amp; Docker →</span></a>
+            <a class="btn-ghost" style="justify-content:space-between; display:flex;" href="https://github.com/wisrovi/wyoloservice2_mcp" target="_blank" rel="noreferrer"><span>🤖 wyoloservice2_mcp</span><span style="color:var(--cyan);">PyPI &amp; MCP →</span></a>
+            <a class="btn-ghost" style="justify-content:space-between; display:flex;" href="https://github.com/wisrovi/wpipe" target="_blank" rel="noreferrer"><span>⚡ wpipe</span><span style="color:var(--cyan);">DAG Engine →</span></a>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- TAB 4: SCIENCE & PAPERS -->
@@ -484,23 +575,24 @@ wyolo-mcp
               <th data-i18n="sci_th_title">Research Track / Paper</th>
               <th data-i18n="sci_th_mod">Platform Module</th>
               <th data-i18n="sci_th_ven">Target Venue</th>
+              <th data-i18n="sci_th_st">Status</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td>01</td><td><strong>Distributed Multi-GPU Vision MLOps at Scale</strong></td><td>Celery + Redis + K8s Ephemeral Pods</td><td>MLSys</td></tr>
-            <tr><td>02</td><td><strong>Quantitative XAI Faithfulness (Eigen-CAM &amp; Deletion/Insertion AUC)</strong></td><td><code>ImageECamYOLO</code> + <code>QuantitativeXAIValidator</code></td><td>ICCV / CVPR XAI</td></tr>
-            <tr><td>03</td><td><strong>Adversarial FGSM &amp; Sensor Noise Robustness Auditing</strong></td><td><code>AdversarialAttackTester</code> + <code>RobustnessNoiseEvaluator</code></td><td>ICLR / IEEE S&amp;P</td></tr>
-            <tr><td>04</td><td><strong>Predicting Downstream Degradation Under Domain Shift (FID)</strong></td><td><code>CrossDomainGeneralizer</code> (Paper C)</td><td>WACV / IROS</td></tr>
-            <tr><td>05</td><td><strong>Statistical Rigor via Bootstrap 95% Confidence Intervals</strong></td><td><code>BootstrapEvaluator</code></td><td>JMLR / IEEE Trans.</td></tr>
-            <tr><td>06</td><td><strong>Failure-Mode Taxonomy &amp; Hard-Example Mining</strong></td><td><code>OutlierFailureAnalyzer</code></td><td>ECCV Workshop</td></tr>
-            <tr><td>07</td><td><strong>Latent Feature Space Separability &amp; Cohesion (Silhouette)</strong></td><td><code>FeatureRepresentationAnalyzer</code></td><td>NeurIPS</td></tr>
-            <tr><td>08</td><td><strong>Epistemic Uncertainty &amp; ECE Calibration in Vision</strong></td><td><code>UncertaintyQuantifier</code></td><td>ICML</td></tr>
-            <tr><td>09</td><td><strong>Model Complexity Profiling &amp; Edge Latency (GFLOPs / TensorRT)</strong></td><td><code>ModelComplexityProfiler</code></td><td>IEEE IPDPS</td></tr>
-            <tr><td>10</td><td><strong>Generative LaTeX Table Export for Reproducible Publishing</strong></td><td><code>LatexExporter</code></td><td>SciPy / JORS</td></tr>
-            <tr><td>11</td><td><strong>WPipe: Declarative DAG Microservice Orchestration</strong></td><td>Corporate <code>wpipe</code> Engine</td><td>SoftwareX</td></tr>
-            <tr><td>12</td><td><strong>Autonomous Multi-Module Evaluation Framework (Paper D)</strong></td><td>Full 14-Step Post-Train Pipeline</td><td>CVPR / ICCV</td></tr>
-            <tr><td>13</td><td><strong>Air-Gapped Zero-Trust MLOps &amp; Offline VLM Reporting</strong></td><td><code>NetworkPolicy</code> + <code>ollama-svc</code> + Word/PDF</td><td>IEEE Software</td></tr>
-            <tr><td>14</td><td><strong>Closed-Loop Hyperparameter Advisory from Forensic Audits</strong></td><td><code>DataQualityStep</code> + <code>hyperparam_advisor</code></td><td>NeurIPS MLOps</td></tr>
+            <tr><td>01</td><td><strong>Distributed Multi-GPU Vision MLOps at Scale</strong></td><td>Celery + Redis + K8s Ephemeral Pods</td><td>MLSys</td><td><span class="tag-pro" style="background:rgba(16,185,129,0.16); color:var(--emerald);">Preprint / Active</span></td></tr>
+            <tr><td>02</td><td><strong>Quantitative XAI Faithfulness (Eigen-CAM &amp; Deletion/Insertion AUC)</strong></td><td><code>ImageECamYOLO</code> + <code>QuantitativeXAIValidator</code></td><td>ICCV / CVPR XAI</td><td><span class="tag-pro" style="background:rgba(16,185,129,0.16); color:var(--emerald);">Preprint / Active</span></td></tr>
+            <tr><td>03</td><td><strong>Adversarial FGSM &amp; Sensor Noise Robustness Auditing</strong></td><td><code>AdversarialAttackTester</code> + <code>RobustnessNoiseEvaluator</code></td><td>ICLR / IEEE S&amp;P</td><td><span class="tag-pro" style="background:rgba(59,130,246,0.16); color:var(--blue);">In Preparation</span></td></tr>
+            <tr><td>04</td><td><strong>Predicting Downstream Degradation Under Domain Shift (FID)</strong></td><td><code>CrossDomainGeneralizer</code> (Paper C)</td><td>WACV / IROS</td><td><span class="tag-pro" style="background:rgba(16,185,129,0.16); color:var(--emerald);">Preprint / Active</span></td></tr>
+            <tr><td>05</td><td><strong>Statistical Rigor via Bootstrap 95% Confidence Intervals</strong></td><td><code>BootstrapEvaluator</code></td><td>JMLR / IEEE Trans.</td><td><span class="tag-pro" style="background:rgba(59,130,246,0.16); color:var(--blue);">In Preparation</span></td></tr>
+            <tr><td>06</td><td><strong>Failure-Mode Taxonomy &amp; Hard-Example Mining</strong></td><td><code>OutlierFailureAnalyzer</code></td><td>ECCV Workshop</td><td><span class="tag-pro" style="background:rgba(59,130,246,0.16); color:var(--blue);">In Preparation</span></td></tr>
+            <tr><td>07</td><td><strong>Latent Feature Space Separability &amp; Cohesion (Silhouette)</strong></td><td><code>FeatureRepresentationAnalyzer</code></td><td>NeurIPS</td><td><span class="tag-pro" style="background:rgba(59,130,246,0.16); color:var(--blue);">In Preparation</span></td></tr>
+            <tr><td>08</td><td><strong>Epistemic Uncertainty &amp; ECE Calibration in Vision</strong></td><td><code>UncertaintyQuantifier</code></td><td>ICML</td><td><span class="tag-pro" style="background:rgba(59,130,246,0.16); color:var(--blue);">In Preparation</span></td></tr>
+            <tr><td>09</td><td><strong>Model Complexity Profiling &amp; Edge Latency (GFLOPs / TensorRT)</strong></td><td><code>ModelComplexityProfiler</code></td><td>IEEE IPDPS</td><td><span class="tag-pro" style="background:rgba(59,130,246,0.16); color:var(--blue);">In Preparation</span></td></tr>
+            <tr><td>10</td><td><strong>Generative LaTeX Table Export for Reproducible Publishing</strong></td><td><code>LatexExporter</code></td><td>SciPy / JORS</td><td><span class="tag-pro" style="background:rgba(16,185,129,0.16); color:var(--emerald);">Code Published</span></td></tr>
+            <tr><td>11</td><td><strong>WPipe: Declarative DAG Microservice Orchestration</strong></td><td><a href="https://github.com/wisrovi/wpipe" target="_blank" rel="noreferrer" style="color:var(--cyan);"><code>wpipe</code> Engine</a></td><td>SoftwareX</td><td><span class="tag-pro" style="background:rgba(16,185,129,0.16); color:var(--emerald);">Code Published</span></td></tr>
+            <tr><td>12</td><td><strong>Autonomous Multi-Module Evaluation Framework (Paper D)</strong></td><td>Full 14-Step Post-Train Pipeline</td><td>CVPR / ICCV</td><td><span class="tag-pro" style="background:rgba(245,158,11,0.16); color:var(--amber);">Under Review</span></td></tr>
+            <tr><td>13</td><td><strong>Air-Gapped Zero-Trust MLOps &amp; Offline VLM Reporting</strong></td><td><code>NetworkPolicy</code> + <code>ollama-svc</code> + Word/PDF</td><td>IEEE Software</td><td><span class="tag-pro" style="background:rgba(245,158,11,0.16); color:var(--amber);">Under Review</span></td></tr>
+            <tr><td>14</td><td><strong>Closed-Loop Hyperparameter Advisory from Forensic Audits</strong></td><td><code>DataQualityStep</code> + <code>hyperparam_advisor</code></td><td>NeurIPS MLOps</td><td><span class="tag-pro" style="background:rgba(59,130,246,0.16); color:var(--blue);">In Preparation</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -596,8 +688,31 @@ wyolo-mcp
           </div>
         </div>
       </div>
+
+      <div class="card" style="margin-top:1.35rem;">
+        <h3 style="margin-bottom:0.8rem;" data-i18n="faq_title">Frequently Asked Questions (Enterprise &amp; Technical)</h3>
+        <div style="display:flex; flex-direction:column; gap:0.65rem; font-size:0.88rem;">
+          <details style="padding:0.65rem 0.85rem; border:1px solid var(--border); border-radius:0.6rem; background:var(--surface-2);">
+            <summary style="cursor:pointer; font-weight:700;" data-i18n="faq_1_q">Does NeuralForge AI send any dataset images or prompts to the cloud?</summary>
+            <p style="margin-top:0.45rem; color:var(--muted);" data-i18n="faq_1_a">No. In production Kubernetes mode, NetworkPolicy train-service-deny-internet-egress blocks all outbound internet traffic. The local Ollama VLM (moondream) runs inside your cluster.</p>
+          </details>
+          <details style="padding:0.65rem 0.85rem; border:1px solid var(--border); border-radius:0.6rem; background:var(--surface-2);">
+            <summary style="cursor:pointer; font-weight:700;" data-i18n="faq_2_q">When is a Commercial License required instead of free AGPLv3?</summary>
+            <p style="margin-top:0.45rem; color:var(--muted);" data-i18n="faq_2_a">Personal, academic, and non-commercial research are free under AGPLv3. Any company, proprietary product, or internal commercial industrial deployment requires a negotiated Commercial License.</p>
+          </details>
+          <details style="padding:0.65rem 0.85rem; border:1px solid var(--border); border-radius:0.6rem; background:var(--surface-2);">
+            <summary style="cursor:pointer; font-weight:700;" data-i18n="faq_3_q">What deliverables are stored in MLflow after every run?</summary>
+            <p style="margin-top:0.45rem; color:var(--muted);" data-i18n="faq_3_a">Best/ONNX/TensorRT weights, Eigen-CAM heatmaps, 14 forensic audit JSONs &amp; 300 DPI PNGs, an executive .docx report, rendered .pdf, report.html, and the suggested next config_train.yaml.</p>
+          </details>
+          <details style="padding:0.65rem 0.85rem; border:1px solid var(--border); border-radius:0.6rem; background:var(--surface-2);">
+            <summary style="cursor:pointer; font-weight:700;" data-i18n="faq_4_q">Can we customize the Word/PDF report template with our company branding?</summary>
+            <p style="margin-top:0.45rem; color:var(--muted);" data-i18n="faq_4_a">Yes. Commercial and Turnkey plans include white-label Word/PDF templates with your corporate cover, header/footer, and domain-specific VLM prompts.</p>
+          </details>
+        </div>
+      </div>
     </section>
   </main>
+  <button id="top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top" style="position:fixed; right:1.25rem; bottom:1.25rem; z-index:45; display:none; padding:0.55rem 0.8rem; border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--cyan); cursor:pointer; font-weight:800; box-shadow:var(--shadow);">↑</button>
 
   <footer>
     <div class="container">
@@ -617,7 +732,10 @@ wyolo-mcp
         hero_sub: '<strong>NeuralForge AI</strong> turns raw image folders into distributed Multi-GPU models tuned by Optuna, audited across 14 forensic XAI/robustness checks, and delivered with an <strong>executive Word &amp; PDF engineering report</strong> + next-run <code>config_train.yaml</code> — with 0% cloud dependency.',
         cta_install: "Install Free (Personal Use)", cta_vs: "Commercial License &amp; Pricing →",
         proof_yolo: "Plain YOLO gives weights", proof_nf: "Cluster + Eigen-CAM + MLflow + Word/PDF + Next YAML",
-        st_report: "Auto Word / PDF", st_xai: "Explainable AI (XAI)", st_arch: "Cluster Architecture", st_live: "Live Metrics",
+        st_report: "Auto Word / PDF", st_xai: "Explainable AI (XAI)", st_flow: "Workflow GIF", st_arch: "Cluster Architecture", st_live: "Live Metrics",
+        st_flow_cap: "End-to-end flow: Dataset Upload → Optuna Multi-GPU Pods → Eigen-CAM XAI → 14 Audits → Word/PDF Report.",
+        dl_pdf: "⬇ Download Sample Report (.pdf)",
+        auc_note: "Note: On uniform rubber-fiber textures without sharp object edges, gradual spatial perturbation yields ~0.50 Deletion/Insertion AUC despite 97.01% Top-1 accuracy.",
         xai_demo_title: "Real Industrial Inspection: Rubber &amp; Fiber XAI", xai_orig: "Original Surface", xai_heat: "Eigen-CAM Heatmap",
         st_xai_cap: "<strong>What is this for?</strong> On this real <strong>97.01% Top-1</strong> industrial material study (Optuna-tuned, run <code>be6a8a90</code>), drag the slider to verify the AI focuses on fiber fibrillation &amp; rubber infill loss — never on shadows or background.",
         xai_card_t: "Explainable AI (XAI) — Zero Black Boxes",
@@ -650,7 +768,15 @@ wyolo-mcp
         btn_copy: "Copy", btn_copy_bib: "Copy BibTeX",
         sci_title: 'Validated by <span class="grad-text">14+ Scientific Manuscripts</span>',
         sci_sub: "Every forensic module built into NeuralForge AI powers reproducible research across XAI faithfulness, domain shift, and zero-trust MLOps.",
-        sci_th_title: "Research Track / Paper", sci_th_mod: "Platform Module", sci_th_ven: "Target Venue",
+        sci_th_title: "Research Track / Paper", sci_th_mod: "Platform Module", sci_th_ven: "Target Venue", sci_th_st: "Status",
+        roi_title: "Interactive Engineering ROI Calculator", roi_sub: "Estimate monthly ML engineering hours saved by automating XAI, Optuna tuning, and client Word/PDF reporting.", roi_runs_lbl: "Monthly training studies:", roi_hrs_lbl: "Engineering hours saved / mo", roi_docs_lbl: "Word/PDF reports auto-built",
+        hw_title: "Minimum Hardware Requirements", hw_sub: "Verified specs for running training pods plus offline Ollama VLM reporting without bottlenecks:", hw_1: "<strong>GPU:</strong> NVIDIA GPU with CUDA 12+ &amp; NVIDIA Container Toolkit.", hw_2: "<strong>VRAM:</strong> 8 GB+ VRAM (recommended 12 GB+ for concurrent local VLM).", hw_3: "<strong>RAM &amp; Disk:</strong> 16 GB System RAM · 40 GB SSD for Docker images &amp; MLflow artifacts.", hw_4: "<strong>OS:</strong> Ubuntu 22.04+ / Debian with Docker Engine 24+ or Kubernetes v1.28+.",
+        repos_title: "Official Ecosystem Repositories", repos_sub: "Inspect the production manifests, MCP bridge, and declarative WPipe orchestration engine:",
+        faq_title: "Frequently Asked Questions (Enterprise &amp; Technical)",
+        faq_1_q: "Does NeuralForge AI send any dataset images or prompts to the cloud?", faq_1_a: "No. In production Kubernetes mode, NetworkPolicy train-service-deny-internet-egress blocks all outbound internet traffic. The local Ollama VLM (moondream) runs inside your cluster.",
+        faq_2_q: "When is a Commercial License required instead of free AGPLv3?", faq_2_a: "Personal, academic, and non-commercial research are free under AGPLv3. Any company, proprietary product, or internal commercial industrial deployment requires a negotiated Commercial License.",
+        faq_3_q: "What deliverables are stored in MLflow after every run?", faq_3_a: "Best/ONNX/TensorRT weights, Eigen-CAM heatmaps, 14 forensic audit JSONs &amp; 300 DPI PNGs, an executive .docx report, rendered .pdf, report.html, and the suggested next config_train.yaml.",
+        faq_4_q: "Can we customize the Word/PDF report template with our company branding?", faq_4_a: "Yes. Commercial and Turnkey plans include white-label Word/PDF templates with your corporate cover, header/footer, and domain-specific VLM prompts.",
         ent_title: '<span class="grad-text">Open Core</span> Model &amp; Enterprise Licensing',
         ent_sub: "Free for personal & academic use today; commercial licensing, white-label Word/PDF templates, and turnkey Air-Gapped deployment for companies.",
         pl1_p: "Free (Personal Use)", pl1_d: "Strictly for personal projects, universities &amp; non-commercial research.", pl1_f1: "Full ecosystem source code", pl1_f2: "WPipe + XAI + MLflow pipeline", pl1_f3: "Automated Word &amp; PDF reports", pl1_btn: "Install for Personal Use",
@@ -668,7 +794,10 @@ wyolo-mcp
         hero_sub: '<strong>NeuralForge AI</strong> convierte carpetas de imágenes en modelos distribuidos Multi-GPU optimizados con Optuna, auditados en 14 módulos forenses XAI/robustez y entregados con un <strong>informe ejecutivo Word y PDF</strong> + próximo <code>config_train.yaml</code> — sin depender de la nube.',
         cta_install: "Instalar Gratis (Uso Personal)", cta_vs: "Licencia Comercial y Planes →",
         proof_yolo: "YOLO suelto te da solo pesos", proof_nf: "Clúster + Eigen-CAM + MLflow + Word/PDF + Próximo YAML",
-        st_report: "Word / PDF Automático", st_xai: "IA Explicable (XAI)", st_arch: "Arquitectura Clúster", st_live: "Métricas en Vivo",
+        st_report: "Word / PDF Automático", st_xai: "IA Explicable (XAI)", st_flow: "Flujo Animado", st_arch: "Arquitectura Clúster", st_live: "Métricas en Vivo",
+        st_flow_cap: "Flujo completo: Subida de Dataset → Pods Multi-GPU Optuna → Eigen-CAM XAI → 14 Auditorías → Informe Word/PDF.",
+        dl_pdf: "⬇ Descargar Informe Real de Ejemplo (.pdf)",
+        auc_note: "Nota: En texturas continuas de caucho/fibra sin bordes discretos, la perturbación gradual produce ~0.50 Deletion/Insertion AUC pese al 97.01% Top-1.",
         xai_demo_title: "Inspección Industrial Real: Caucho y Fibra XAI", xai_orig: "Superficie Original", xai_heat: "Mapa de Calor Eigen-CAM",
         st_xai_cap: "<strong>¿Para qué sirve?</strong> En este estudio industrial real con <strong>97.01% Top-1</strong> (optimizado con Optuna, run <code>be6a8a90</code>), desliza la barra para verificar que la IA enfoca la desfibrilación y pérdida de caucho — nunca sombras ni fondo.",
         xai_card_t: "IA Explicable (XAI) — Cero Cajas Negras",
@@ -701,7 +830,15 @@ wyolo-mcp
         btn_copy: "Copiar", btn_copy_bib: "Copiar BibTeX",
         sci_title: 'Validado por <span class="grad-text">14+ Manuscritos Científicos</span>',
         sci_sub: "Cada módulo forense de NeuralForge AI impulsa investigación reproducible en fidelidad XAI, cambio de dominio y MLOps Zero-Trust.",
-        sci_th_title: "Línea de Investigación / Paper", sci_th_mod: "Módulo en Plataforma", sci_th_ven: "Venue Objetivo",
+        sci_th_title: "Línea de Investigación / Paper", sci_th_mod: "Módulo en Plataforma", sci_th_ven: "Venue Objetivo", sci_th_st: "Estado",
+        roi_title: "Calculadora Interactiva de ROI en Ingeniería", roi_sub: "Estima las horas mensuales de ingeniería ML ahorradas automatizando XAI, Optuna e informes Word/PDF.", roi_runs_lbl: "Estudios de entrenamiento al mes:", roi_hrs_lbl: "Horas de ingeniería ahorradas / mes", roi_docs_lbl: "Informes Word/PDF autogenerados",
+        hw_title: "Requisitos Mínimos de Hardware", hw_sub: "Especificaciones verificadas para ejecutar pods de entrenamiento y VLM Ollama offline sin cuellos de botella:", hw_1: "<strong>GPU:</strong> GPU NVIDIA con CUDA 12+ y NVIDIA Container Toolkit.", hw_2: "<strong>VRAM:</strong> 8 GB+ VRAM (recomendado 12 GB+ para VLM local concurrente).", hw_3: "<strong>RAM y Disco:</strong> 16 GB RAM de sistema · 40 GB SSD para imágenes Docker y artefactos MLflow.", hw_4: "<strong>SO:</strong> Ubuntu 22.04+ / Debian con Docker Engine 24+ o Kubernetes v1.28+.",
+        repos_title: "Repositorios Oficiales del Ecosistema", repos_sub: "Explora los manifiestos de producción, el puente MCP y el motor declarativo WPipe:",
+        faq_title: "Preguntas Frecuentes (Enterprise y Técnica)",
+        faq_1_q: "¿NeuralForge AI envía imágenes del dataset o prompts a la nube?", faq_1_a: "No. En producción Kubernetes, la NetworkPolicy train-service-deny-internet-egress bloquea todo tráfico saliente a internet. El VLM Ollama local (moondream) corre dentro de tu clúster.",
+        faq_2_q: "¿Cuándo es obligatoria una Licencia Comercial en lugar de AGPLv3 gratuita?", faq_2_a: "El uso personal, académico e investigación no comercial son gratuitos bajo AGPLv3. Toda empresa, producto propietario o despliegue industrial interno requiere una Licencia Comercial negociada.",
+        faq_3_q: "¿Qué entregables se guardan en MLflow tras cada ejecución?", faq_3_a: "Pesos Best/ONNX/TensorRT, mapas de calor Eigen-CAM, 14 auditorías forenses (JSON + PNG 300 DPI), informe ejecutivo .docx, .pdf renderizado, report.html y el próximo config_train.yaml sugerido.",
+        faq_4_q: "¿Podemos personalizar la plantilla Word/PDF con la marca de nuestra empresa?", faq_4_a: "Sí. Los planes Comercial y Llave en Mano incluyen plantillas marca blanca con vuestra portada corporativa, cabeceras y prompts VLM de dominio.",
         ent_title: 'Modelo <span class="grad-text">Open Core</span> &amp; Licenciamiento Enterprise',
         ent_sub: "Gratuito para uso personal/académico hoy; licencia comercial negociada, marca blanca en Word/PDF y despliegue llave en mano para empresas.",
         pl1_p: "Gratis (Uso Personal)", pl1_d: "Estrictamente para proyectos personales, universidades e investigación no comercial.", pl1_f1: "Código fuente completo del ecosistema", pl1_f2: "Pipeline WPipe + XAI + MLflow", pl1_f3: "Informes Word y PDF automáticos", pl1_btn: "Instalar (Uso Personal)",
@@ -714,7 +851,9 @@ wyolo-mcp
       }
     };
 
-    let curLang = localStorage.getItem('nf_lang') || 'en';
+    const urlLang = new URLSearchParams(window.location.search).get('lang');
+    const browserLang = (navigator.language || 'en').toLowerCase().startsWith('es') ? 'es' : 'en';
+    let curLang = (urlLang === 'es' || urlLang === 'en') ? urlLang : (localStorage.getItem('nf_lang') || browserLang);
     let curTheme = localStorage.getItem('nf_theme') || 'dark';
 
     function applyTheme(t) {
@@ -740,7 +879,13 @@ wyolo-mcp
       });
       document.getElementById('lang-btn').textContent = l === 'en' ? '🇪🇸 ES' : '🇺🇸 EN';
     }
-    function toggleLang() { applyLang(curLang === 'en' ? 'es' : 'en'); }
+    function toggleLang() {
+      const next = curLang === 'en' ? 'es' : 'en';
+      const u = new URL(window.location.href);
+      u.searchParams.set('lang', next);
+      history.replaceState(null, '', u.toString());
+      applyLang(next);
+    }
 
     function switchTab(tabId) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
@@ -749,11 +894,17 @@ wyolo-mcp
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     function switchStage(kind, btn) {
-      ['report', 'xai', 'arch', 'live'].forEach(k => {
+      ['report', 'xai', 'flow', 'arch', 'live'].forEach(k => {
         document.getElementById('stage-' + k).classList.toggle('active', k === kind);
       });
       document.querySelectorAll('.stage-tab').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
+    }
+    function updateRoi() {
+      const n = parseInt(document.getElementById('roi-runs').value, 10) || 20;
+      document.getElementById('roi-runs-val').textContent = n;
+      document.getElementById('roi-hours').textContent = Math.round(n * 4.5) + ' h';
+      document.getElementById('roi-docs').textContent = n;
     }
     function switchInstall(kind, btn) {
       ['docker', 'k8s', 'mcp'].forEach(k => {
@@ -775,7 +926,7 @@ wyolo-mcp
       if (!lastContactBody) return;
       navigator.clipboard.writeText(lastContactBody).catch(() => {});
     }
-    function submitContact(e) {
+    async function submitContact(e) {
       e.preventDefault();
       const name = document.getElementById('c-name').value;
       const comp = document.getElementById('c-company').value;
@@ -788,14 +939,33 @@ wyolo-mcp
       const mailHref = `mailto:ceo@wisrovi.dev?subject=${subject}&body=${body}`;
       document.getElementById('contact-preview').textContent = lastContactBody;
       document.getElementById('contact-mailto').setAttribute('href', mailHref);
-      document.getElementById('contact-status-title').textContent = curLang === 'es'
-        ? '✓ Solicitud generada y copiada al portapapeles (enviar a ceo@wisrovi.dev)'
-        : '✓ Request generated & copied to clipboard (send to ceo@wisrovi.dev)';
       document.getElementById('contact-status').style.display = 'block';
       navigator.clipboard.writeText(lastContactBody).catch(() => {});
-      window.location.href = mailHref;
+      const statusEl = document.getElementById('contact-status-title');
+      statusEl.textContent = curLang === 'es' ? '⏳ Enviando solicitud directa a ceo@wisrovi.dev...' : '⏳ Sending direct request to ceo@wisrovi.dev...';
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/ceo@wisrovi.dev', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ name, company: comp, email, interest, message: msg || '-', _subject: `[NeuralForge AI] ${interest} - ${comp}` })
+        });
+        if (res.ok) {
+          statusEl.textContent = curLang === 'es'
+            ? '✓ Solicitud enviada directamente a ceo@wisrovi.dev (y copiada al portapapeles)'
+            : '✓ Request sent directly to ceo@wisrovi.dev (and copied to clipboard)';
+          return;
+        }
+      } catch (_) {}
+      statusEl.textContent = curLang === 'es'
+        ? '✓ Solicitud copiada al portapapeles — usa el botón para abrir tu correo (ceo@wisrovi.dev)'
+        : '✓ Request copied to clipboard — use the button below to send via email (ceo@wisrovi.dev)';
     }
 
+    window.addEventListener('scroll', () => {
+      const btn = document.getElementById('top-btn');
+      if (btn) btn.style.display = window.scrollY > 360 ? 'block' : 'none';
+    });
+    updateRoi();
     applyTheme(curTheme);
     applyLang(curLang);
     const initHash = window.location.hash.replace('#', '');
