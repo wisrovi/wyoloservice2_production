@@ -1,0 +1,34 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: train-service-deny-internet-egress
+  namespace: train-service
+  labels:
+    app.kubernetes.io/name: train-service-deny-internet-egress
+    app.kubernetes.io/part-of: train-service2
+    app.kubernetes.io/component: security
+spec:
+  podSelector: {}
+  policyTypes:
+    - Egress
+  egress:
+    # Allow DNS resolution inside kube-system
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+    # Allow intra-cluster pods & services (RKE2 pod/service CIDRs)
+    - to:
+        - ipBlock:
+            cidr: 10.42.0.0/16
+        - ipBlock:
+            cidr: 10.43.0.0/16
+    # Allow local LAN (Control Server, MLflow, MinIO, Redis, Samba, Rancher)
+    - to:
+        - ipBlock:
+            cidr: 192.168.0.0/16
