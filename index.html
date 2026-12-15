@@ -300,25 +300,25 @@
             </p>
           </div>
           <div id="stage-xai" class="stage-pane">
-            <div class="telemetry-sim" style="padding:1.1rem;">
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.7rem;">
-                <span style="color:#38BDF8; font-weight:700;" data-i18n="xai_demo_title">Eigen-CAM Attention Focus (Interactive)</span>
-                <span style="font-size:0.72rem; color:#34D399; font-family:'JetBrains Mono',monospace;">Del. AUC: 0.162</span>
+            <div class="telemetry-sim" style="padding:1rem;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
+                <span style="color:#38BDF8; font-weight:700;" data-i18n="xai_demo_title">Real Industrial Inspection: Eigen-CAM XAI</span>
+                <span style="font-size:0.72rem; color:#34D399; font-family:'JetBrains Mono',monospace;">Real MLflow Output</span>
               </div>
-              <div style="position:relative; height:170px; border-radius:0.6rem; background:linear-gradient(135deg,#0F172A,#1E293B); border:1px solid #334155; overflow:hidden; display:flex; align-items:center; justify-content:center;">
-                <div style="width:92px; height:92px; border:2px dashed #38BDF8; border-radius:0.5rem; display:flex; align-items:center; justify-content:center; color:#CBD5E1; font-size:0.72rem; font-family:'JetBrains Mono',monospace;">TARGET</div>
-                <div id="xai-heat-layer" style="position:absolute; inset:0; background:radial-gradient(circle at 50% 50%, rgba(239,68,68,0.85) 0%, rgba(245,158,11,0.65) 24%, rgba(16,185,129,0.35) 45%, transparent 68%); opacity:0.65; pointer-events:none;"></div>
+              <div style="position:relative; width:100%; aspect-ratio:4/3; border-radius:0.6rem; border:1px solid #334155; overflow:hidden; background:#0F172A;">
+                <img src="./docs/media/xai-original.jpg" alt="Real industrial component inspection" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;" />
+                <img id="xai-heat-layer" src="./docs/media/xai-heatmap.jpg" alt="Real Eigen-CAM attention heatmap" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0.65; transition:opacity 0.08s linear; display:block;" />
               </div>
               <div style="margin-top:0.75rem;">
                 <div style="display:flex; justify-content:space-between; font-size:0.72rem; color:#94A3B8; margin-bottom:0.25rem;">
-                  <span data-i18n="xai_orig">Original Image</span>
+                  <span data-i18n="xai_orig">Original Inspection</span>
                   <span id="xai-pct-lbl" style="color:#38BDF8; font-family:'JetBrains Mono',monospace;">65%</span>
                   <span data-i18n="xai_heat">Eigen-CAM Heatmap</span>
                 </div>
-                <input type="range" min="0" max="100" value="65" oninput="document.getElementById('xai-heat-layer').style.opacity=this.value/100; document.getElementById('xai-pct-lbl').textContent=this.value+'%';" style="width:100%; accent-color:#3B82F6;" />
+                <input type="range" min="0" max="100" value="65" oninput="document.getElementById('xai-heat-layer').style.opacity=this.value/100; document.getElementById('xai-pct-lbl').textContent=this.value+'%';" style="width:100%; accent-color:#3B82F6; cursor:ew-resize;" />
               </div>
-              <p style="font-size:0.75rem; color:#94A3B8; margin-top:0.55rem;" data-i18n="st_xai_cap">
-                Prove <strong>where</strong> the AI looks before production. Catch background bias &amp; export VLM-explained heatmaps.
+              <p style="font-size:0.76rem; color:#CBD5E1; margin-top:0.55rem; line-height:1.45;" data-i18n="st_xai_cap">
+                <strong>What is this for?</strong> Drag the slider to verify <strong>why</strong> the AI predicts a component or defect. Red zones prove the model focuses on the real electronic part — preventing costly false alarms caused by table reflections or background noise in production.
               </p>
             </div>
           </div>
@@ -618,8 +618,8 @@ wyolo-mcp
         cta_install: "Install Free (Personal Use)", cta_vs: "Commercial License &amp; Pricing →",
         proof_yolo: "Plain YOLO gives weights", proof_nf: "Cluster + Eigen-CAM + MLflow + Word/PDF + Next YAML",
         st_report: "Auto Word / PDF", st_xai: "Explainable AI (XAI)", st_arch: "Cluster Architecture", st_live: "Live Metrics",
-        xai_demo_title: "Eigen-CAM Attention Focus (Interactive)", xai_orig: "Original Image", xai_heat: "Eigen-CAM Heatmap",
-        st_xai_cap: "Prove <strong>where</strong> the AI looks before production. Catch background bias &amp; export VLM-explained heatmaps.",
+        xai_demo_title: "Real Industrial Inspection: Eigen-CAM XAI", xai_orig: "Original Inspection", xai_heat: "Eigen-CAM Heatmap",
+        st_xai_cap: "<strong>What is this for?</strong> Drag the slider to verify <strong>why</strong> the AI predicts a component or defect. Red zones prove the model focuses on the real electronic part — preventing costly false alarms caused by table reflections or background noise in production.",
         xai_card_t: "Explainable AI (XAI) — Zero Black Boxes",
         xai_card_d: "Regulators and industrial QA teams demand proof. Every model is audited with <strong>Eigen-CAM heatmaps</strong>, an interactive browser opacity slider, and causal Deletion/Insertion AUC metrics to guarantee the AI focuses on real defects — not background noise.",
         st_report_cap: "Every run auto-generates a branded <strong>.docx / .pdf</strong> report with offline VLM chart explanations.",
@@ -669,8 +669,8 @@ wyolo-mcp
         cta_install: "Instalar Gratis (Uso Personal)", cta_vs: "Licencia Comercial y Planes →",
         proof_yolo: "YOLO suelto te da solo pesos", proof_nf: "Clúster + Eigen-CAM + MLflow + Word/PDF + Próximo YAML",
         st_report: "Word / PDF Automático", st_xai: "IA Explicable (XAI)", st_arch: "Arquitectura Clúster", st_live: "Métricas en Vivo",
-        xai_demo_title: "Foco de Atención Eigen-CAM (Interactivo)", xai_orig: "Imagen Original", xai_heat: "Mapa de Calor Eigen-CAM",
-        st_xai_cap: "Demuestra <strong>dónde mira</strong> la IA antes de pasar a producción. Detecta sesgos de fondo y exporta explicaciones VLM.",
+        xai_demo_title: "Inspección Industrial Real: Eigen-CAM XAI", xai_orig: "Imagen Original", xai_heat: "Mapa de Calor Eigen-CAM",
+        st_xai_cap: "<strong>¿Para qué sirve?</strong> Desliza la barra para comprobar <strong>por qué</strong> la IA detecta un componente o fallo. Las zonas rojas demuestran que mira la pieza real — evitando falsas alarmas por reflejos o fondo en planta.",
         xai_card_t: "IA Explicable (XAI) — Cero Cajas Negras",
         xai_card_d: "Auditores y equipos de calidad industrial exigen pruebas. Cada modelo se audita con <strong>mapas de calor Eigen-CAM</strong>, slider interactivo en navegador y métricas causales Deletion/Insertion AUC para garantizar que la IA mira el defecto real y no el fondo.",
         st_report_cap: "Cada ejecución autogenera su informe <strong>.docx / .pdf</strong> con explicaciones de gráficas mediante VLM offline.",
