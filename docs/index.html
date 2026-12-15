@@ -302,8 +302,8 @@
           <div id="stage-xai" class="stage-pane">
             <div class="telemetry-sim" style="padding:1rem;">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
-                <span style="color:#38BDF8; font-weight:700;" data-i18n="xai_demo_title">Real Industrial Inspection: Eigen-CAM XAI</span>
-                <span style="font-size:0.72rem; color:#34D399; font-family:'JetBrains Mono',monospace;">Real MLflow Output</span>
+                <span style="color:#38BDF8; font-weight:700;" data-i18n="xai_demo_title">Real Industrial Inspection: Rubber &amp; Fiber XAI</span>
+                <span style="font-size:0.72rem; color:#34D399; font-family:'JetBrains Mono',monospace;">Top-1: 97.01% (be6a8a90)</span>
               </div>
               <div style="position:relative; width:100%; aspect-ratio:4/3; border-radius:0.6rem; border:1px solid #334155; overflow:hidden; background:#0F172A;">
                 <img src="./media/xai-original.jpg" alt="Real industrial component inspection" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;" />
@@ -331,22 +331,22 @@
           <div id="stage-live" class="stage-pane">
             <div class="telemetry-sim">
               <div style="display:flex; justify-content:space-between; margin-bottom:0.75rem; color:#38BDF8; font-weight:700;">
-                <span>STUDY: component_detection (yolov8n.pt · 2 epochs)</span><span>MLFLOW RUN: e961c79c</span>
+                <span>STUDY: elania_caucho_defibrilacion (Optuna)</span><span>RUN: be6a8a90</span>
               </div>
               <div class="bar-row">
-                <div class="bar-head"><span>Precision (B)</span><span>99.33% (0.9933)</span></div>
-                <div class="bar-track"><div class="bar-fill" style="width:99.33%; background:var(--emerald);"></div></div>
+                <div class="bar-head"><span>Accuracy Top-1</span><span>97.01% (0.9701)</span></div>
+                <div class="bar-track"><div class="bar-fill" style="width:97.01%; background:var(--emerald);"></div></div>
               </div>
               <div class="bar-row">
-                <div class="bar-head"><span>mAP@50 (B)</span><span>66.23% (0.6623)</span></div>
-                <div class="bar-track"><div class="bar-fill" style="width:66.23%; background:var(--cyan);"></div></div>
+                <div class="bar-head"><span>Accuracy Top-5</span><span>100.00% (1.0000)</span></div>
+                <div class="bar-track"><div class="bar-fill" style="width:100%; background:var(--cyan);"></div></div>
               </div>
               <div class="bar-row">
-                <div class="bar-head"><span>mAP@50-95 (B)</span><span>40.06% (0.4006)</span></div>
-                <div class="bar-track"><div class="bar-fill" style="width:40.06%; background:var(--blue);"></div></div>
+                <div class="bar-head"><span>Eigen-CAM Deletion AUC / Insertion AUC</span><span>0.5020 / 0.4980</span></div>
+                <div class="bar-track"><div class="bar-fill" style="width:50.2%; background:var(--blue);"></div></div>
               </div>
               <div style="margin-top:0.85rem; padding-top:0.65rem; border-top:1px solid #1E293B; color:#94A3B8; font-size:0.74rem;">
-                ✓ Real MLflow Artifacts: <code>component_detection_report.docx</code> (3.51 MB) · <code>.pdf</code> (3.65 MB) · <code>config_train.yaml</code> · <code>10x Eigen-CAM</code>
+                ✓ Real MLflow Run <code>be6a8a90</code>: <code>10x Eigen-CAM</code> · <code>quantitative_xai</code> · <code>Optuna Tuned</code>
               </div>
             </div>
           </div>
@@ -618,8 +618,8 @@ wyolo-mcp
         cta_install: "Install Free (Personal Use)", cta_vs: "Commercial License &amp; Pricing →",
         proof_yolo: "Plain YOLO gives weights", proof_nf: "Cluster + Eigen-CAM + MLflow + Word/PDF + Next YAML",
         st_report: "Auto Word / PDF", st_xai: "Explainable AI (XAI)", st_arch: "Cluster Architecture", st_live: "Live Metrics",
-        xai_demo_title: "Real Industrial Inspection: Eigen-CAM XAI", xai_orig: "Original Inspection", xai_heat: "Eigen-CAM Heatmap",
-        st_xai_cap: "<strong>What is this for?</strong> Drag the slider to verify <strong>why</strong> the AI predicts a component or defect. Red zones prove the model focuses on the real electronic part — preventing costly false alarms caused by table reflections or background noise in production.",
+        xai_demo_title: "Real Industrial Inspection: Rubber &amp; Fiber XAI", xai_orig: "Original Surface", xai_heat: "Eigen-CAM Heatmap",
+        st_xai_cap: "<strong>What is this for?</strong> On this real <strong>97.01% Top-1</strong> industrial material study (Optuna-tuned, run <code>be6a8a90</code>), drag the slider to verify the AI focuses on fiber fibrillation &amp; rubber infill loss — never on shadows or background.",
         xai_card_t: "Explainable AI (XAI) — Zero Black Boxes",
         xai_card_d: "Regulators and industrial QA teams demand proof. Every model is audited with <strong>Eigen-CAM heatmaps</strong>, an interactive browser opacity slider, and causal Deletion/Insertion AUC metrics to guarantee the AI focuses on real defects — not background noise.",
         st_report_cap: "Every run auto-generates a branded <strong>.docx / .pdf</strong> report with offline VLM chart explanations.",
@@ -669,8 +669,8 @@ wyolo-mcp
         cta_install: "Instalar Gratis (Uso Personal)", cta_vs: "Licencia Comercial y Planes →",
         proof_yolo: "YOLO suelto te da solo pesos", proof_nf: "Clúster + Eigen-CAM + MLflow + Word/PDF + Próximo YAML",
         st_report: "Word / PDF Automático", st_xai: "IA Explicable (XAI)", st_arch: "Arquitectura Clúster", st_live: "Métricas en Vivo",
-        xai_demo_title: "Inspección Industrial Real: Eigen-CAM XAI", xai_orig: "Imagen Original", xai_heat: "Mapa de Calor Eigen-CAM",
-        st_xai_cap: "<strong>¿Para qué sirve?</strong> Desliza la barra para comprobar <strong>por qué</strong> la IA detecta un componente o fallo. Las zonas rojas demuestran que mira la pieza real — evitando falsas alarmas por reflejos o fondo en planta.",
+        xai_demo_title: "Inspección Industrial Real: Caucho y Fibra XAI", xai_orig: "Superficie Original", xai_heat: "Mapa de Calor Eigen-CAM",
+        st_xai_cap: "<strong>¿Para qué sirve?</strong> En este estudio industrial real con <strong>97.01% Top-1</strong> (optimizado con Optuna, run <code>be6a8a90</code>), desliza la barra para verificar que la IA enfoca la desfibrilación y pérdida de caucho — nunca sombras ni fondo.",
         xai_card_t: "IA Explicable (XAI) — Cero Cajas Negras",
         xai_card_d: "Auditores y equipos de calidad industrial exigen pruebas. Cada modelo se audita con <strong>mapas de calor Eigen-CAM</strong>, slider interactivo en navegador y métricas causales Deletion/Insertion AUC para garantizar que la IA mira el defecto real y no el fondo.",
         st_report_cap: "Cada ejecución autogenera su informe <strong>.docx / .pdf</strong> con explicaciones de gráficas mediante VLM offline.",
