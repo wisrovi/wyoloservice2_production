@@ -1,0 +1,53 @@
+name: Docs E2E & Integrity Checks
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "docs/**"
+      - "tests/test_docs_site.py"
+  pull_request:
+    paths:
+      - "docs/**"
+      - "tests/test_docs_site.py"
+
+jobs:
+  verify-docs-e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run static docs & PDF asset checks
+        run: |
+          pip install pytest
+          pytest tests/test_docs_site.py -v
+      - name: Run headless Playwright console & link audit
+        run: |
+          pip install playwright
+          playwright install chromium
+          python3 -m http.server 8787 --directory docs &
+          SRV_PID=$!
+          sleep 2
+          python3 - <<'PY'
+          from playwright.sync_api import sync_playwright
+
+          errors = []
+          failed_requests = []
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              page = browser.new_page()
+              page.on("pageerror", lambda e: errors.append(str(e)))
+              page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
+              page.on("requestfailed", lambda req: failed_requests.append(req.url))
+              page.goto("http://127.0.0.1:8787/", wait_until="networkidle")
+              assert page.locator("#roi-money").is_visible()
+              assert page.locator("a[data-i18n='dl_pdf']").first.is_visible()
+              assert page.locator("a[data-i18n='dl_yaml']").is_visible()
+              browser.close()
+          assert not errors, f"Console/Page errors detected: {errors}"
+          assert not failed_requests, f"Failed network requests: {failed_requests}"
+          print("E2E Docs Audit PASSED with 0 console errors.")
+          PY
+          kill $SRV_PID || true
