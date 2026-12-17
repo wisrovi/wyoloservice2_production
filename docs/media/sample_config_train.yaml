@@ -1,0 +1,24 @@
+model: yolo26n-cls.pt
+style: classify
+task: classify
+type: yolo
+study_id: 3daba50f-00bc-4cee-86f2-b186ca467254
+sweeper:
+  fitness: metrics/accuracy_top1
+  study_name: color_ball_classification
+train:
+  batch: -1
+  data: /examples/colorball.v8i.multiclass/
+  epochs: 22
+  imgsz: 640
+  plots: true
+  task: classify
+  lr0: 0.005
+  cos_lr: true
+extras:
+  gpu:
+    id: 0
+    limit: 0.6
+metadata:
+  author: William Rodriguez - wisrovi
+  content: Suggested next-run configuration generated offline by NeuralForge AI
