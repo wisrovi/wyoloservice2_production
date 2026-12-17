@@ -464,9 +464,22 @@
             <li data-i18n="d_3">Annex A with side-by-side (Original | Eigen-CAM) VLM-explained cards.</li>
             <li data-i18n="d_4">Annex B &amp; C with 300 DPI forensic charts, TensorRT FP16/INT8 latency &amp; glossary.</li>
           </ul>
-          <div style="margin-top:0.9rem;">
+          <div style="margin-top:0.9rem; display:flex; flex-wrap:wrap; gap:0.65rem;">
             <a href="./media/sample_report.pdf" download="NeuralForge_AI_Sample_Report.pdf" class="btn-primary" style="padding:0.55rem 1.05rem; font-size:0.84rem;" data-i18n="dl_pdf">⬇ Download Sample Report (.pdf)</a>
+            <a href="./media/sample_config_train.yaml" download="config_train.yaml" class="btn-ghost" style="padding:0.55rem 1.05rem; font-size:0.84rem; border-color:rgba(0,242,254,0.45); color:var(--cyan);" data-i18n="dl_yaml">⬇ Download config_train.yaml</a>
           </div>
+          <details style="margin-top:0.85rem; background:var(--surface-2); border:1px solid var(--border); border-radius:0.6rem; padding:0.6rem 0.85rem;">
+            <summary style="cursor:pointer; font-size:0.8rem; font-weight:600; color:var(--cyan);" data-i18n="yaml_preview_lbl">Preview auto-generated config_train.yaml (Run 9ff8be9b)</summary>
+            <pre style="margin-top:0.6rem; font-size:0.75rem; font-family:'JetBrains Mono',monospace; color:var(--text-soft); overflow-x:auto; white-space:pre;">model: yolo26n-cls.pt
+style: classify
+task: classify
+train:
+  data: /examples/colorball.v8i.multiclass/
+  epochs: 22
+  imgsz: 640
+  lr0: 0.005
+  cos_lr: true</pre>
+          </details>
         </div>
       </div>
 
@@ -475,9 +488,15 @@
           <div style="flex:1 1 280px;">
             <h3 style="margin-bottom:0.25rem; color:var(--cyan);" data-i18n="roi_title">Interactive Engineering ROI Calculator</h3>
             <p style="font-size:0.84rem; color:var(--muted); margin-bottom:0.75rem;" data-i18n="roi_sub">Estimate monthly ML engineering hours saved by automating XAI, Optuna tuning, and client Word/PDF reporting.</p>
-            <label style="font-size:0.84rem; color:var(--text-soft); display:flex; justify-content:space-between; margin-bottom:0.35rem;">
+            <label style="font-size:0.84rem; color:var(--text-soft); display:flex; justify-content:space-between; align-items:center; margin-bottom:0.35rem; gap:0.5rem;">
               <span data-i18n="roi_runs_lbl">Monthly training studies:</span>
-              <strong id="roi-runs-val" style="color:var(--cyan); font-family:'JetBrains Mono',monospace;">20</strong>
+              <span style="display:flex; align-items:center; gap:0.5rem;">
+                <select id="roi-currency" onchange="updateRoi()" style="background:var(--surface-2); color:var(--text); border:1px solid var(--border); border-radius:0.4rem; padding:0.15rem 0.4rem; font-size:0.76rem;">
+                  <option value="EUR">EUR (€65/h)</option>
+                  <option value="USD">USD ($72/h)</option>
+                </select>
+                <strong id="roi-runs-val" style="color:var(--cyan); font-family:'JetBrains Mono',monospace;">20</strong>
+              </span>
             </label>
             <input id="roi-runs" type="range" min="2" max="100" value="20" oninput="updateRoi()" style="width:100%; accent-color:var(--cyan); cursor:ew-resize;" />
           </div>
@@ -490,7 +509,37 @@
               <div id="roi-docs" style="font-size:1.5rem; font-weight:800; color:var(--blue);">20</div>
               <div style="font-size:0.76rem; color:var(--muted);" data-i18n="roi_docs_lbl">Word/PDF reports auto-built</div>
             </div>
+            <div style="padding:0.85rem 1.15rem; border-radius:0.7rem; background:var(--surface-2); border:1px solid var(--border); min-width:150px; text-align:center;">
+              <div id="roi-money" style="font-size:1.5rem; font-weight:800; color:var(--cyan);">€5,850</div>
+              <div style="font-size:0.76rem; color:var(--muted);" data-i18n="roi_money_lbl">Estimated monthly savings</div>
+            </div>
           </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:1.25rem;">
+        <div class="card" style="border-color:rgba(239,68,68,0.35);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+            <strong style="color:#f87171;" data-i18n="cmp_before_title">Before: Standard YOLO CLI</strong>
+            <span class="pill" style="background:rgba(239,68,68,0.14); color:#f87171;">Manual &amp; Opaque</span>
+          </div>
+          <pre style="font-size:0.74rem; font-family:'JetBrains Mono',monospace; background:var(--surface-2); padding:0.75rem; border-radius:0.55rem; color:var(--muted); overflow-x:auto;">$ yolo classify train data=/dataset epochs=2
+runs/classify/train/
+├── weights/best.pt
+├── results.csv  (raw numbers only)
+└── confusion_matrix.png
+# ❌ No XAI, no Word/PDF, no next-run YAML</pre>
+        </div>
+        <div class="card" style="border-color:rgba(16,185,129,0.45);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+            <strong style="color:var(--emerald);" data-i18n="cmp_after_title">After: NeuralForge AI Suite</strong>
+            <span class="pill" style="background:rgba(16,185,129,0.14); color:var(--emerald);">Boardroom Ready</span>
+          </div>
+          <pre style="font-size:0.74rem; font-family:'JetBrains Mono',monospace; background:var(--surface-2); padding:0.75rem; border-radius:0.55rem; color:var(--text-soft); overflow-x:auto;">MLflow Run (Air-Gapped MinIO S3)
+├── extras/report/*_report.pdf (40 pp. + VLM)
+├── extras/report/*_report.docx + report.html
+├── extras/report/config_train.yaml (tuned)
+└── extras/model_focus/ + quantitative_xai/ ✅</pre>
         </div>
       </div>
     </section>
@@ -552,9 +601,11 @@ wyolo-mcp
           <h3 style="margin-bottom:0.45rem; color:var(--blue);" data-i18n="repos_title">Official Ecosystem Repositories</h3>
           <p style="font-size:0.84rem; color:var(--muted); margin-bottom:0.75rem;" data-i18n="repos_sub">Inspect the production manifests, MCP bridge, and declarative WPipe orchestration engine:</p>
           <div style="display:flex; flex-direction:column; gap:0.55rem;">
-            <a class="btn-ghost" style="justify-content:space-between; display:flex;" href="https://github.com/wisrovi/wyoloservice2_production" target="_blank" rel="noreferrer"><span>📦 wyoloservice2_production</span><span style="color:var(--cyan);">K8s &amp; Docker →</span></a>
-            <a class="btn-ghost" style="justify-content:space-between; display:flex;" href="https://github.com/wisrovi/wyoloservice2_mcp" target="_blank" rel="noreferrer"><span>🤖 wyoloservice2_mcp</span><span style="color:var(--cyan);">PyPI &amp; MCP →</span></a>
-            <a class="btn-ghost" style="justify-content:space-between; display:flex;" href="https://github.com/wisrovi/wpipe" target="_blank" rel="noreferrer"><span>⚡ wpipe</span><span style="color:var(--cyan);">DAG Engine →</span></a>
+            <a class="btn-ghost" style="justify-content:space-between; display:flex;" href="https://github.com/wisrovi/wyoloservice2_production/blob/main/README.md" target="_blank" rel="noreferrer"><span>📦 wyoloservice2_production (README)</span><span style="color:var(--cyan);">K8s &amp; Docker →</span></a>
+            <a class="btn-ghost" style="justify-content:space-between; display:flex;" href="https://github.com/wisrovi/wyoloservice2_worker/blob/main/README.md" target="_blank" rel="noreferrer"><span>⚙️ wyoloservice2_worker (README)</span><span style="color:var(--cyan);">YOLO + VLM + PDF →</span></a>
+            <a class="btn-ghost" style="justify-content:space-between; display:flex;" href="https://github.com/wisrovi/NeuralForgeAI/blob/main/README.md" target="_blank" rel="noreferrer"><span>🖥️ NeuralForgeAI (README)</span><span style="color:var(--cyan);">UI &amp; Gateway →</span></a>
+            <a class="btn-ghost" style="justify-content:space-between; display:flex;" href="https://github.com/wisrovi/wyoloservice2_mcp/blob/main/README.md" target="_blank" rel="noreferrer"><span>🤖 wyoloservice2_mcp (README)</span><span style="color:var(--cyan);">PyPI &amp; MCP →</span></a>
+            <a class="btn-ghost" style="justify-content:space-between; display:flex;" href="https://marketplace.visualstudio.com/items?itemName=wirovi.neuralforge" target="_blank" rel="noreferrer"><span>🧩 VS Code Extension (v2.0.0)</span><span style="color:var(--cyan);">Marketplace →</span></a>
           </div>
         </div>
       </div>
@@ -735,6 +786,10 @@ wyolo-mcp
         st_report: "Auto Word / PDF", st_xai: "Explainable AI (XAI)", st_flow: "Workflow GIF", st_arch: "Cluster Architecture", st_live: "Live Metrics",
         st_flow_cap: "End-to-end flow: Dataset Upload → Optuna Multi-GPU Pods → Eigen-CAM XAI → 14 Audits → Word/PDF Report.",
         dl_pdf: "⬇ Download Sample Report (.pdf)",
+        dl_yaml: "⬇ Download config_train.yaml",
+        yaml_preview_lbl: "Preview auto-generated config_train.yaml (Run 9ff8be9b)",
+        cmp_before_title: "Before: Standard YOLO CLI",
+        cmp_after_title: "After: NeuralForge AI Suite",
         auc_note: "Note: On uniform rubber-fiber textures without sharp object edges, gradual spatial perturbation yields ~0.50 Deletion/Insertion AUC despite 97.01% Top-1 accuracy.",
         xai_demo_title: "Real Industrial Inspection: Rubber &amp; Fiber XAI", xai_orig: "Original Surface", xai_heat: "Eigen-CAM Heatmap",
         st_xai_cap: "<strong>What is this for?</strong> On this real <strong>97.01% Top-1</strong> industrial material study (Optuna-tuned, run <code>be6a8a90</code>), drag the slider to verify the AI focuses on fiber fibrillation &amp; rubber infill loss — never on shadows or background.",
@@ -769,7 +824,7 @@ wyolo-mcp
         sci_title: 'Validated by <span class="grad-text">14+ Scientific Manuscripts</span>',
         sci_sub: "Every forensic module built into NeuralForge AI powers reproducible research across XAI faithfulness, domain shift, and zero-trust MLOps.",
         sci_th_title: "Research Track / Paper", sci_th_mod: "Platform Module", sci_th_ven: "Target Venue", sci_th_st: "Status",
-        roi_title: "Interactive Engineering ROI Calculator", roi_sub: "Estimate monthly ML engineering hours saved by automating XAI, Optuna tuning, and client Word/PDF reporting.", roi_runs_lbl: "Monthly training studies:", roi_hrs_lbl: "Engineering hours saved / mo", roi_docs_lbl: "Word/PDF reports auto-built",
+        roi_title: "Interactive Engineering ROI Calculator", roi_sub: "Estimate monthly ML engineering hours saved by automating XAI, Optuna tuning, and client Word/PDF reporting.", roi_runs_lbl: "Monthly training studies:", roi_hrs_lbl: "Engineering hours saved / mo", roi_docs_lbl: "Word/PDF reports auto-built", roi_money_lbl: "Estimated monthly savings",
         hw_title: "Minimum Hardware Requirements", hw_sub: "Verified specs for running training pods plus offline Ollama VLM reporting without bottlenecks:", hw_1: "<strong>GPU:</strong> NVIDIA GPU with CUDA 12+ &amp; NVIDIA Container Toolkit.", hw_2: "<strong>VRAM:</strong> 8 GB+ VRAM (recommended 12 GB+ for concurrent local VLM).", hw_3: "<strong>RAM &amp; Disk:</strong> 16 GB System RAM · 40 GB SSD for Docker images &amp; MLflow artifacts.", hw_4: "<strong>OS:</strong> Ubuntu 22.04+ / Debian with Docker Engine 24+ or Kubernetes v1.28+.",
         repos_title: "Official Ecosystem Repositories", repos_sub: "Inspect the production manifests, MCP bridge, and declarative WPipe orchestration engine:",
         faq_title: "Frequently Asked Questions (Enterprise &amp; Technical)",
@@ -797,6 +852,10 @@ wyolo-mcp
         st_report: "Word / PDF Automático", st_xai: "IA Explicable (XAI)", st_flow: "Flujo Animado", st_arch: "Arquitectura Clúster", st_live: "Métricas en Vivo",
         st_flow_cap: "Flujo completo: Subida de Dataset → Pods Multi-GPU Optuna → Eigen-CAM XAI → 14 Auditorías → Informe Word/PDF.",
         dl_pdf: "⬇ Descargar Informe Real de Ejemplo (.pdf)",
+        dl_yaml: "⬇ Descargar config_train.yaml",
+        yaml_preview_lbl: "Vista previa de config_train.yaml autogenerado (Run 9ff8be9b)",
+        cmp_before_title: "Antes: YOLO CLI estándar",
+        cmp_after_title: "Después: NeuralForge AI Suite",
         auc_note: "Nota: En texturas continuas de caucho/fibra sin bordes discretos, la perturbación gradual produce ~0.50 Deletion/Insertion AUC pese al 97.01% Top-1.",
         xai_demo_title: "Inspección Industrial Real: Caucho y Fibra XAI", xai_orig: "Superficie Original", xai_heat: "Mapa de Calor Eigen-CAM",
         st_xai_cap: "<strong>¿Para qué sirve?</strong> En este estudio industrial real con <strong>97.01% Top-1</strong> (optimizado con Optuna, run <code>be6a8a90</code>), desliza la barra para verificar que la IA enfoca la desfibrilación y pérdida de caucho — nunca sombras ni fondo.",
@@ -831,7 +890,7 @@ wyolo-mcp
         sci_title: 'Validado por <span class="grad-text">14+ Manuscritos Científicos</span>',
         sci_sub: "Cada módulo forense de NeuralForge AI impulsa investigación reproducible en fidelidad XAI, cambio de dominio y MLOps Zero-Trust.",
         sci_th_title: "Línea de Investigación / Paper", sci_th_mod: "Módulo en Plataforma", sci_th_ven: "Venue Objetivo", sci_th_st: "Estado",
-        roi_title: "Calculadora Interactiva de ROI en Ingeniería", roi_sub: "Estima las horas mensuales de ingeniería ML ahorradas automatizando XAI, Optuna e informes Word/PDF.", roi_runs_lbl: "Estudios de entrenamiento al mes:", roi_hrs_lbl: "Horas de ingeniería ahorradas / mes", roi_docs_lbl: "Informes Word/PDF autogenerados",
+        roi_title: "Calculadora Interactiva de ROI en Ingeniería", roi_sub: "Estima las horas mensuales de ingeniería ML ahorradas automatizando XAI, Optuna e informes Word/PDF.", roi_runs_lbl: "Estudios de entrenamiento al mes:", roi_hrs_lbl: "Horas de ingeniería ahorradas / mes", roi_docs_lbl: "Informes Word/PDF autogenerados", roi_money_lbl: "Ahorro mensual estimado",
         hw_title: "Requisitos Mínimos de Hardware", hw_sub: "Especificaciones verificadas para ejecutar pods de entrenamiento y VLM Ollama offline sin cuellos de botella:", hw_1: "<strong>GPU:</strong> GPU NVIDIA con CUDA 12+ y NVIDIA Container Toolkit.", hw_2: "<strong>VRAM:</strong> 8 GB+ VRAM (recomendado 12 GB+ para VLM local concurrente).", hw_3: "<strong>RAM y Disco:</strong> 16 GB RAM de sistema · 40 GB SSD para imágenes Docker y artefactos MLflow.", hw_4: "<strong>SO:</strong> Ubuntu 22.04+ / Debian con Docker Engine 24+ o Kubernetes v1.28+.",
         repos_title: "Repositorios Oficiales del Ecosistema", repos_sub: "Explora los manifiestos de producción, el puente MCP y el motor declarativo WPipe:",
         faq_title: "Preguntas Frecuentes (Enterprise y Técnica)",
@@ -902,9 +961,16 @@ wyolo-mcp
     }
     function updateRoi() {
       const n = parseInt(document.getElementById('roi-runs').value, 10) || 20;
+      const hrs = Math.round(n * 4.5);
+      const curEl = document.getElementById('roi-currency');
+      const cur = curEl ? curEl.value : 'EUR';
+      const sym = cur === 'USD' ? '$' : '€';
+      const rate = cur === 'USD' ? 72 : 65;
       document.getElementById('roi-runs-val').textContent = n;
-      document.getElementById('roi-hours').textContent = Math.round(n * 4.5) + ' h';
+      document.getElementById('roi-hours').textContent = hrs + ' h';
       document.getElementById('roi-docs').textContent = n;
+      const moneyEl = document.getElementById('roi-money');
+      if (moneyEl) moneyEl.textContent = sym + (hrs * rate).toLocaleString('en-US');
     }
     function switchInstall(kind, btn) {
       ['docker', 'k8s', 'mcp'].forEach(k => {
@@ -915,11 +981,32 @@ wyolo-mcp
     }
     function copyCode(id, btn) {
       const txt = document.getElementById(id).innerText;
-      navigator.clipboard.writeText(txt).then(() => {
+      const done = () => {
         const prev = btn.innerText;
-        btn.innerText = curLang === 'es' ? 'Copiado ✓' : 'Copied ✓';
-        setTimeout(() => { btn.innerText = prev; }, 1600);
-      });
+        btn.innerText = curLang === 'es' ? '¡Copiado! ✓' : 'Copied! ✓';
+        btn.style.background = 'rgba(16,185,129,0.22)';
+        btn.style.color = '#10b981';
+        btn.style.borderColor = '#10b981';
+        setTimeout(() => {
+          btn.innerText = prev;
+          btn.style.background = '';
+          btn.style.color = '';
+          btn.style.borderColor = '';
+        }, 1800);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(txt).then(done).catch(done);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (_) {}
+        document.body.removeChild(ta);
+        done();
+      }
     }
     let lastContactBody = '';
     function copyContactAgain() {
